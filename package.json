@@ -1,0 +1,30 @@
+{
+  "name": "tandem-comments-vscode",
+  "displayName": "Tandem Comments",
+  "description": "Quote-anchored comments and edit suggestions for Markdown, compatible with obsidian-tandem-comments v0.6.1",
+  "version": "0.1.0",
+  "publisher": "evgenii",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@codemirror/state": "^6.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.8"
+  }
+}
