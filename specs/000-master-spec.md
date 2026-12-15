@@ -86,7 +86,7 @@ VS Code. Существующие расширения Marketplace (`Fr4nZ82.com
 7. **MIT.** Сохраняем `LICENSE` upstream и `THIRD_PARTY_NOTICES.md`; в
    `third_party/` лежит read-only снапшот upstream.
 8. **Минимум зависимостей.** Runtime: `@codemirror/state` (чистый JS, нужен для
-   1:1 порта reanchor/store) и `markdown-it` (рендер текста тредов, M3).
+   1:1 порта reanchor/store) и `markdown-it` (рендер прозы preview — M3, текста тредов — M4).
    Остальное — devDependencies. UI webview — vanilla TS, без фреймворков.
 9. **Совместимость с локальным VS Code.** `engines.vscode: ^1.100.0`
    (`@types/vscode` 1.150.0, требование vsce); проверено на установленном VS Code 1.150.0.
@@ -115,7 +115,7 @@ VS Code. Существующие расширения Marketplace (`Fr4nZ82.com
 - Более ранние блоки в прозе (не примеры внутри других code fence) считаются
   скрытыми комментариями: `countHiddenComments(prose)`.
 - `normalizeTrailingChanges` возвращает две минимальные правки для возврата
-  блока в конец файла (используется live-реанкором, M3).
+  блока в конец файла (используется live-реанкором, M4).
 
 ### 5.2 Запись комментария
 
@@ -165,7 +165,7 @@ VS Code. Существующие расширения Marketplace (`Fr4nZ82.com
 - История: `resolveAll` показывает принятое предложение (`resolved` +
   `result: "accepted"`) как `orphaned` (его якорь описывает заменённый текст).
 
-### 5.5 Re-anchoring (live, M3)
+### 5.5 Re-anchoring (live, M4)
 
 - `mapAnchors`/`mapAnchorsPrecisely`/`mergePendingAnchors` — отображение
   диапазонов через `ChangeSet`; `lost-anchors` (`textChanges`,
@@ -194,12 +194,13 @@ tandem-comments-vscode/
 │   ├── 000-master-spec.md        # этот файл
 │   ├── 001-core-port/spec.md     # M1
 │   ├── 002-extension-mvp/spec.md # M2
-│   ├── 003-parity/spec.md        # M3 (создаётся перед M3)
+│   ├── 003-preview/spec.md       # M3: preview с комментариями
+│   ├── 004-parity/spec.md        # M4 (создаётся перед M4)
 │   └── tasks.md                  # единый трекер задач
 ├── src/
 │   ├── core/                     # M1: чистый TS из upstream 1:1
-│   ├── vscode/                   # M2: адаптеры VS Code
-│   └── webview/                  # M2: UI боковой панели
+│   ├── vscode/                   # M2/M3: адаптеры VS Code (vscode/preview — M3)
+│   └── webview/                  # M2/M3: UI сайдбара и preview
 ├── tests/                        # unit-тесты (vitest)
 ├── third_party/
 │   └── obsidian-tandem-comments/ # read-only снапшот upstream v0.6.1
@@ -249,16 +250,17 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | `editor-menu` / `file-menu` | `menus.editor/context` | M2 |
 | `Notice` | `window.showInformationMessage` / `showWarningMessage` | M2 |
 | `confirmAction` (Modal) | `showWarningMessage(..., { modal: true })` | M2 |
-| `PluginSettingTab` | `contributes.configuration` (`tandemComments.*`) | M2 базово, M3 полно |
+| `PluginSettingTab` | `contributes.configuration` (`tandemComments.*`) | M2 базово, M4 полно |
 | `localStorage` override автора | настройка `tandemComments.authorName` | M2 |
-| `MarkdownRenderer` | `markdown-it` (`html: false`) + санитайз ссылок | M3 |
-| `[[wikilinks]]` в комментариях | ссылки на файлы вольта (поиск по имени) | M3 |
-| `MentionSuggest` (popup) | автодополнение в textarea webview | M3 |
-| `reading-view.ts` (пилюля) | вне рамок (статус-бар — опционально M3) | — |
+| `MarkdownRenderer` | `markdown-it` (`html: false`) + санитайз ссылок | M4 |
+| `[[wikilinks]]` в комментариях | ссылки на файлы вольта (поиск по имени) | M4 |
+| `MentionSuggest` (popup) | автодополнение в textarea webview | M4 |
+| `reading-view.ts` (Reading View) | CustomTextEditorProvider-preview (`003-preview`): рендер, подсветка, выделение → черновик | M3 |
+| `reading-view.ts` (пилюля в тексте) | вне рамок | — |
 | `callout/table/widget-highlight` | не портируются (декорации работают по тексту) | — |
-| Live re-anchoring (CM-транзакции) | `onDidChangeTextDocument` → `ChangeSet` → `mapAnchors`/`lost-anchors` | M3 |
-| `skill-export` (Claude/Codex) | адаптировать пути/текст под VS Code-эру | M3 |
-| `Copy & export` (Markdown) | в webview: копирование треда, экспорт note в файл | M3 |
+| Live re-anchoring (CM-транзакции) | `onDidChangeTextDocument` → `ChangeSet` → `mapAnchors`/`lost-anchors` | M4 |
+| `skill-export` (Claude/Codex) | адаптировать пути/текст под VS Code-эру | M4 |
+| `Copy & export` (Markdown) | в webview: копирование треда, экспорт note в файл | M4 |
 
 ## 7. Милстоуны и Definition of Done
 
@@ -281,13 +283,23 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 - [ ] Ручная приёмка на копии реального файла + round-trip с Obsidian
       (`acceptance-checklist.md`).
 
-### M3 — Паритет и полировка (`specs/003-parity/spec.md`, пишется перед стартом)
+### M3 — Preview с комментариями (`specs/003-preview/spec.md`)
 
-- Live re-anchoring по `ChangeSet`, mention-автодополнение, markdown + wikilinks,
-  copy/export, сортировки/таймстампы, цвета авторов, подтверждения, skill export,
-  авто-фолд, полировка UX.
+- [x] Собственный CustomTextEditorProvider-preview (`tandemComments.preview`):
+      рендер прозы `markdown-it` (`html: false`), подсветка открытых тредов,
+      выделение в preview → Comment / Suggest edit → черновик в сайдбаре
+      (маппинг rendered-текста в диапазон прозы), переходы из сайдбара,
+      ссылки/картинки, live-обновление; +38 тестов (всего 309), `.vsix` 0.2.0
+      собран и установлен.
+- [ ] Ручная приёмка по `specs/003-preview/spec.md` §8.
 
-### M4 — Упаковка, установка, приёмка
+### M4 — Паритет и полировка (`specs/004-parity/spec.md`, пишется перед стартом)
+
+- Live re-anchoring по `ChangeSet`, mention-автодополнение, markdown +
+  wikilinks в сайдбаре, copy/export, сортировки/таймстампы, цвета авторов,
+  подтверждения, skill export, полировка UX.
+
+### M5 — Упаковка, установка, приёмка
 
 - `vsce package` → `.vsix`, установка в локальный VS Code, README, чек-лист
   ручной приёмки, прогон по копии файлов вольта, проверка отсутствия сети.
@@ -310,14 +322,14 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | Риск | Вероятность | Мера |
 |---|---|---|
 | Рассинхрон с несохранёнными правками / внешними агентами | средняя | все мутации через `WorkspaceEdit` по `doc.getText()`, очередь мутаций, повторное чтение после applyEdit, запрет прямой записи в файл |
-| Смещения UTF-16 / CRLF / emoji | средняя | позиции VS Code и JS-строки — UTF-16; тесты на CRLF и не-BMP в M4; проверить `doc.eol` и сохранение |
-| Отличия реанкоринга от Obsidian | средняя | M2: без live-записи якорей, только динамический резолв; M3: 1:1 порт через `ChangeSet` из `onDidChangeTextDocument`; round-trip тест |
+| Смещения UTF-16 / CRLF / emoji | средняя | позиции VS Code и JS-строки — UTF-16; тесты на CRLF и не-BMP в M5; проверить `doc.eol` и сохранение |
+| Отличия реанкоринга от Obsidian | средняя | M2: без live-записи якорей, только динамический резолв; M4: 1:1 порт через `ChangeSet` из `onDidChangeTextDocument`; round-trip тест |
 | Большие файлы / 52 файла вольта | низкая | парсинг ленивый, кэш `createDocumentReader`, debounce, профилирование на реальном файле |
 | Поломка JSON-блока пользователем/агентом | средняя | не мутировать при `doc.error`, показывать ошибку, не «чинить» молча |
 | Расхождение upstream при обновлениях | низкая | зафиксирован commit; снапшот в `third_party/`; обновление только отдельной задачей |
 | Конфликт имён/команд в VS Code | низкая | префикс `tandemComments.*`, id расширения `evgenii.tandem-comments-vscode` |
 | CSP/санитайз webview | средняя | `html: false`, экранирование, локальный бандл, ссылки только http/https/mailto |
-| Недоступность click-на-декорации | высокая (ограничение API) | переход к цитате из панели; hover-провайдер как опция M3 |
+| Недоступность click-на-декорации | высокая (ограничение API) | переход к цитате из панели; hover-провайдер как опция M4 |
 
 ## 10. Журнал решений (ADR)
 
@@ -332,10 +344,12 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | D7 | Блок скрываем только folding'ом (+ авто-фолд), без виртуального текста | нет надёжного API для замены текста в обычном редакторе |
 | D8 | Формат заморожен на v0.6.1 | совместимость с Obsidian-плагином и существующим вольтом |
 | D9 | Тесты: портируем upstream-тесты ядра; Obsidian/CM-view тесты не портируем | харнесс завязан на Obsidian/CodeMirror-view |
-| D10 | Сеть/телеметрия запрещены | безопасность и приватность рабочих файлов |
-| D11 | `detectOsUsername` и `skill-export` — сохраняем upstream-код с `require` (M1), адаптация в M3 | ядро 1:1; в Node extension host `require` доступен |
+| D10 
+| D11 | `detectOsUsername` и `skill-export` — сохраняем upstream-код с `require` (M1), адаптация в M4 | ядро 1:1; в Node extension host `require` доступен |
 | D12 | M1 не включает Obsidian-специфичные `callout/table/widget-highlight`, `hidden-block`, `editor-extension`, `reading-view`, `sidebar`, `settings`, `main` | заменяются адаптерами VS Code в M2 |
 | D13 | Folding блока без кастомного `collapsedText` (API в `@types/vscode` 1.150 отсутствует) | свёрнутая строка показывает `` ```tandem-comments ``; счётчик тредов — в заголовке панели |
+| D14 | Preview с комментариями — собственный `CustomTextEditorProvider` (`tandemComments.preview`), а не встроенный Markdown Preview | встроенный preview принимает только сообщения своего протокола (`source === uri`), сторонние `previewScripts` не могут передать выделение в наш extension host (см. `003-preview` §2) |
+| D15 | Маппинг выделения preview → проза: `visibleTextWithOffsets` + контекстная дизъюнкция + балансировка inline-маркеров; ограничения по таблицам/сноскам | переиспользует семантику upstream `visibleText`; ошибки маппинга показываются тостом, файл не меняется |
 
 ## 11. Приложение: карта модулей upstream
 
@@ -354,17 +368,17 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | `export.ts` | 88 | core | `src/core/export.ts` (M1) |
 | `settings-model.ts` | 197 | core | `src/core/settings-model.ts` (M1) |
 | `sidebar-preferences.ts` | 59 | core | `src/core/sidebar-preferences.ts` (M1) |
-| `skill-export.ts` | 167 | core (адаптация M3) | `src/core/skill-export.ts` (M1) |
+| `skill-export.ts` | 167 | core (адаптация M4) | `src/core/skill-export.ts` (M1) |
 | `callout-highlight.ts` | 153 | Obsidian view | не портируется |
 | `table-highlight.ts` | 190 | Obsidian view | не портируется |
 | `widget-highlight.ts` | 154 | Obsidian view | не портируется |
 | `hidden-block.ts` | 94 | Obsidian view | заменяется folding (M2) |
-| `editor-extension.ts` | 446 | Obsidian view | заменяется decorations + live reanchor (M2/M3) |
+| `editor-extension.ts` | 446 | Obsidian view | заменяется decorations + live reanchor (M2/M4) |
 | `reading-view.ts` | 74 | Obsidian view | вне рамок |
 | `main.ts` | 519 | Obsidian UI | заменяется адаптерами (M2) |
 | `sidebar.ts` | 1027 | Obsidian UI | webview (M2) |
-| `settings.ts` | 683 | Obsidian UI | `contributes.configuration` (M2/M3) |
+| `settings.ts` | 683 | Obsidian UI | `contributes.configuration` (M2/M4) |
 | `confirm-action.ts` | 41 | Obsidian UI | `showWarningMessage` modal (M2) |
 | `suggestion-editor.ts` | 19 | Obsidian UI | `WorkspaceEdit` (M2) |
-| `mention-suggest.ts` | 184 | Obsidian UI | автодополнение webview (M3) |
+| `mention-suggest.ts` | 184 | Obsidian UI | автодополнение webview (M4) |
 | `sidebar-preferences.ts` | 59 | core | см. выше |

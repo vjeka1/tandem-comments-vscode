@@ -51,29 +51,46 @@
 | T2.16 | Ручная приёмка по `acceptance-checklist.md` + round-trip Obsidian | ожидает пользователя | [~] |
 | T2.17 | Обновить спеку/трекер/журнал, коммит | — | [x] |
 
-## M3 — Паритет (спека создаётся перед стартом)
+## M3 — Preview с комментариями (`specs/003-preview/spec.md`)
+
+| ID | Задача | Проверка | Статус |
+|---|---|---|---|
+| P1 | Спека `003-preview`, обновить мастер-спеку (милстоуны M3–M5) и трекер | ревью пользователя | [x] |
+| P2 | `markdown-it` (+types), `esbuild.mjs`: `dist/preview.js/css` | сборка, extension 193 КБ | [x] |
+| P3 | `preview/types.ts`, `preview/mapping.ts` + unit-тесты | 15 тестов mapping | [x] |
+| P4 | `preview/render.ts` + unit-тесты | 4 теста render | [x] |
+| P5 | `buildPreviewHighlights` + unit-тесты | 4 теста highlights | [x] |
+| P6 | `preview/provider.ts` (CustomTextEditorProvider, панели, обновления) | mock-тесты | [x] |
+| P7 | `controller.ts`: PreviewHost, `openPreview`, reveal, focusId, настройки | mock-тесты | [x] |
+| P8 | `webview/preview.ts` + `preview.css` | сборка (3.95 КБ + 5.89 КБ) | [x] |
+| P9 | Манифест: `customEditors`, команда, меню | `.vsix` 85.99 КБ, 12 файлов | [x] |
+| P10 | Мок `vscode` (custom editors, env, ViewColumn) + `preview-controller.test.ts` | 15 интеграционных тестов | [x] |
+| P11 | Тесты, typecheck, prod-сборка, `.vsix`, установка | 26 файлов / 309 тестов; `evgenii.tandem-comments-vscode@0.2.0` | [x] |
+| P12 | Спека/трекер/журнал, коммит; ручная приёмка по `003-preview` §8 | чек-лист §8 — ожидает пользователя | [~] |
+
+## M4 — Паритет (спека создаётся перед стартом)
 
 | ID | Задача | Статус |
 |---|---|---|
-| T3.0 | Написать `specs/003-parity/spec.md` | [ ] |
-| T3.1 | Live re-anchoring: `onDidChangeTextDocument` → `ChangeSet` → `mapAnchors`/`lost-anchors` | [ ] |
-| T3.2 | Mentions-автодополнение в webview (`mentions.ts`) | [ ] |
-| T3.3 | Markdown-рендер тредов (`markdown-it`, html:false, безопасные ссылки) | [ ] |
-| T3.4 | `[[wikilinks]]` → переход к файлам вольта | [ ] |
-| T3.5 | Copy thread / copy markdown / export scope | [ ] |
-| T3.6 | Сортировки, таймстампы, цвета авторов, per-author overrides | [ ] |
-| T3.7 | Подтверждения destructive-действий | [ ] |
-| T3.8 | `skill-export` под VS Code (текст/пути) | [ ] |
-| T3.9 | Полировка UX: hover, кнопки, empty states, локализация | [ ] |
+| T4.0 | Написать `specs/004-parity/spec.md` | [ ] |
+| T4.1 | Live re-anchoring: `onDidChangeTextDocument` → `ChangeSet` → `mapAnchors`/`lost-anchors` | [ ] |
+| T4.2 | Mentions-автодополнение в webview (`mentions.ts`) | [ ] |
+| T4.3 | Markdown-рендер тредов в сайдбаре (`markdown-it`, html:false, безопасные ссылки) | [ ] |
+| T4.4 | `[[wikilinks]]` → переход к файлам вольта | [ ] |
+| T4.5 | Copy thread / copy markdown / export scope | [ ] |
+| T4.6 | Сортировки, таймстампы, цвета авторов, per-author overrides | [ ] |
+| T4.7 | Подтверждения destructive-действий (полный паритет) | [ ] |
+| T4.8 | `skill-export` под VS Code (текст/пути) | [ ] |
+| T4.9 | Полировка UX: hover, кнопки, empty states | [ ] |
 
-## M4 — Упаковка и приёмка
+## M5 — Упаковка и приёмка
 
 | ID | Задача | Статус |
 |---|---|---|
-| T4.1 | `vsce package` → `.vsix`, `.vscodeignore`, `README` | [ ] |
-| T4.2 | Установка в локальный VS Code, smoke-чек-лист на копии файлов вольта | [ ] |
-| T4.3 | Round-trip с Obsidian (v0.6.1), проверка CRLF/emoji/больших файлов | [ ] |
-| T4.4 | Аудит безопасности `dist/` (нет сети/шеллов), итоговая приёмка | [ ] |
+| T5.1 | `vsce package` → `.vsix`, `.vscodeignore`, `README` | [~] (базовая упаковка в M2) |
+| T5.2 | Установка в локальный VS Code, smoke-чек-лист на копии файлов вольта | [~] (`acceptance-checklist.md`) |
+| T5.3 | Round-trip с Obsidian (v0.6.1), проверка CRLF/emoji/больших файлов | [ ] |
+| T5.4 | Аудит безопасности `dist/` (нет сети/шеллов), итоговая приёмка | [ ] |
 
 ## Журнал
 
@@ -83,5 +100,8 @@
 | 2026-12-15 | T0.5–T0.7 | Снапшот upstream v0.6.1 в `third_party/`, LICENSE, THIRD_PARTY_NOTICES; каркас `package.json`/`tsconfig`/`vitest.config`; `git init` | файлы на месте |
 | 2026-12-15 | T2.1–T2.15, T2.17 | Реализованы адаптеры VS Code и webview, манифест, `esbuild.mjs`; +40 тестов (всего 22 файла / 271); prod-бандл extension 84.06 КБ + webview 8.25 КБ; `.vsix` 38.09 КБ (10 файлов) собран и установлен как `evgenii.tandem-comments-vscode@0.1.0` | `npm test` 22/271 passed; `npm run typecheck` 0; `npm run build:prod`; `vsce package`; prod-бандл без `fetch`/`child_process`/`eval`/URL |
 | 2026-12-15 | T2.16 | Ручная приёмка по `specs/002-extension-mvp/acceptance-checklist.md` | [~] ожидает пользователя |
+| 2026-12-15 | P2–P11 | Реализован preview с комментариями: `preview/{types,mapping,render,provider}`, `webview/preview.{ts,css}`, PreviewHost в контроллере, `focusId` в сайдбаре, манифест (`customEditors`, `openPreview`, меню), мок `vscode`; +38 тестов (всего 26 файлов / 309); prod-бандл extension 193 КБ + preview 3.95 КБ, `.vsix` 85.99 КБ, установлен 0.2.0 | `npm test` 26/309 passed; `npm run typecheck` 0; `npm run package`; бандлы без `fetch`/`child_process`/`eval` |
+| 2026-12-15 | P12 | Спека `003-preview` §9 (статус/отклонения), мастер-спека (M3 done, M4/M5), трекер, README, коммит | ручная приёмка §8 ожидает пользователя |
+| 2026-12-15 | P1 | Пользователь запросил комментарии в preview; создана отдельная спека `specs/003-preview/spec.md`; мастер-спека и трекер перенумерованы (M3 preview, M4 паритет, M5 упаковка) | спека создана |
 | 2026-12-15 | M2 spec | Закрыты вопросы §8 (keybindings, autoFoldBlock=true, resolved не подсвечивать, authorName application-scope, edit сохраняет автора); спека M2 → approved; ADR D13 (нет collapsedText) | ревью пользователя |
 | 2026-12-15 | T1.1–T1.6 | 14 модулей → `src/core/` (побайтово = upstream), 16 тестов → `tests/` (импорты на `../src/core/`) | `npm test` 16/231 passed; `npm run typecheck` 0 ошибок; запрещённых импортов нет; `npm install` 76 МБ node_modules |

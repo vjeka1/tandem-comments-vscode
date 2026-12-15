@@ -25,10 +25,14 @@ import {
   type SuggestionFailureReason,
 } from "../core/store";
 import type { Anchor, ParsedDoc, ThreadEntry } from "../core/types";
-import { HighlightDecorations } from "./decorations";
+import { HighlightDecorations, highlightCss } from "./decorations";
 import { DocumentService } from "./document-service";
 import { BlockFoldingProvider, autoFoldBlock } from "./folding";
 import { suggestionFailureMessage } from "./messages";
+import { buildPreviewHighlights, mapSelectionToSource } from "./preview/mapping";
+import { PreviewEditorProvider, type PreviewHost } from "./preview/provider";
+import { renderPreview } from "./preview/render";
+import type { PreviewHostMessage, PreviewSelection, PreviewUpdate } from "./preview/types";
 import { SettingsStore } from "./settings";
 import { CommentsSidebarProvider, type SidebarHost } from "./sidebar/provider";
 import { buildSidebarState, type DraftKind, type SidebarState } from "./sidebar/state";
@@ -55,20 +59,34 @@ function asInt(value: unknown): number | undefined {
   return typeof value === "number" && Number.isInteger(value) ? value : undefined;
 }
 
+function parsePreviewSelection(value: unknown): PreviewSelection | undefined {
+  const record = asRecord(value);
+  if (!record) return undefined;
+  const text = asString(record.text);
+  if (text === undefined) return undefined;
+  return {
+    text,
+    before: asString(record.before) ?? "",
+    after: asString(record.after) ?? "",
+  };
+}
+
 /**
  * Orchestrates the extension: tracks the markdown document shown in the
  * sidebar, owns the draft state, serializes webview intents and commands into
  * DocumentService mutations, and refreshes decorations + sidebar afterwards.
  */
-export class CommentsController implements SidebarHost, vscode.Disposable {
+export class CommentsController implements SidebarHost, PreviewHost, vscode.Disposable {
   readonly decorations: HighlightDecorations;
   readonly folding = new BlockFoldingProvider();
   readonly documents: DocumentService;
   readonly sidebar: CommentsSidebarProvider;
+  readonly previews: PreviewEditorProvider;
 
   private lastUri: vscode.Uri | undefined;
   private showResolved: boolean;
   private draft: Draft | undefined;
+  private focusId: string | undefined;
   private refreshTimer: ReturnType<typeof setTimeout> | undefined;
   private lastSettings = this.settingsStore.settings;
   private readonly disposables: vscode.Disposable[] = [];
@@ -81,6 +99,7 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
     this.decorations = new HighlightDecorations(() => this.settingsStore.settings);
     this.showResolved = settingsStore.settings.showResolvedByDefault;
     this.sidebar = new CommentsSidebarProvider(context.extensionUri, this);
+    this.previews = new PreviewEditorProvider(context.extensionUri, this);
     const active = vscode.window.activeTextEditor?.document;
     if (active && active.languageId === "markdown") this.lastUri = active.uri;
   }
@@ -92,6 +111,10 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
         webviewOptions: { retainContextWhenHidden: true },
       }),
       vscode.languages.registerFoldingRangeProvider({ language: "markdown" }, this.folding),
+      vscode.window.registerCustomEditorProvider(PreviewEditorProvider.viewType, this.previews, {
+        webviewOptions: { retainContextWhenHidden: true },
+        supportsMultipleEditorsPerDocument: false,
+      }),
       vscode.commands.registerCommand("tandemComments.addComment", () => this.commandAddComment()),
       vscode.commands.registerCommand("tandemComments.addNoteComment", () => this.startNoteDraft()),
       vscode.commands.registerCommand("tandemComments.suggestEdit", () => this.commandSuggestEdit()),
@@ -102,6 +125,7 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
       vscode.commands.registerCommand("tandemComments.reanchorFromSelection", () =>
         this.commandReanchorFromSelection()
       ),
+      vscode.commands.registerCommand("tandemComments.openPreview", () => this.commandOpenPreview()),
       vscode.window.onDidChangeActiveTextEditor((editor) => this.onActiveEditorChanged(editor)),
       vscode.window.onDidChangeVisibleTextEditors(() => this.decorations.updateVisible()),
       vscode.workspace.onDidChangeTextDocument((event) => this.onDocumentChanged(event.document)),
@@ -157,6 +181,7 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
       parsed,
       showResolved: this.showResolved,
       draft,
+      focusId: this.focusId,
       settings,
     });
   }
@@ -202,6 +227,7 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
     const effects = settingsEffects(previous, next);
     if (effects.resetResolvedVisibility) this.showResolved = next.showResolvedByDefault;
     if (effects.refreshHighlights) this.decorations.refreshStyle();
+    this.previews.refresh();
     this.sidebar.postState();
   }
 
@@ -237,6 +263,7 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
   // Drafts and commands
 
   private async startDraft(kind: DraftKind, document: vscode.TextDocument, anchor: Anchor): Promise<void> {
+    this.focusId = undefined;
     this.draft = {
       kind,
       uri: document.uri.toString(),
@@ -697,6 +724,7 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
     if (!id) return;
     const document = this.actionDocument();
     if (!document) return;
+    if (this.previews.postReveal(document.uri.toString(), id)) return;
     const parsed = parseDocument(document.getText());
     if (parsed.error) return;
     const comment = parsed.comments[id];
@@ -787,11 +815,149 @@ export class CommentsController implements SidebarHost, vscode.Disposable {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Markdown preview with comments (M3, custom editor `tandemComments.preview`)
+
+  private async commandOpenPreview(): Promise<void> {
+    const document = this.actionDocument();
+    if (!document) {
+      void vscode.window.showWarningMessage("No active Markdown file.");
+      return;
+    }
+    await vscode.commands.executeCommand(
+      "vscode.openWith",
+      document.uri,
+      PreviewEditorProvider.viewType,
+      vscode.ViewColumn.Beside
+    );
+  }
+
+  getPreviewUpdate(document: vscode.TextDocument, webview: vscode.Webview): PreviewUpdate {
+    const raw = document.getText();
+    const parsed = parseDocument(raw);
+    const settings = this.settingsStore.settings;
+    const documentDir = path.dirname(document.uri.fsPath);
+    const toImageUrl = (src: string): string | null => {
+      const value = src.trim();
+      if (!value) return null;
+      if (/^data:/i.test(value)) return value;
+      if (/^https:\/\//i.test(value)) return value;
+      if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return null; // http:, file:, javascript:, …
+      const clean = decodeURIComponent(value.split("#")[0].split("?")[0]);
+      if (!clean) return null;
+      const absolute = path.isAbsolute(clean) ? clean : path.resolve(documentDir, clean);
+      return webview.asWebviewUri(vscode.Uri.file(absolute)).toString();
+    };
+    return {
+      html: renderPreview(parsed.error ? raw : parsed.prose, { toImageUrl }),
+      error: parsed.error,
+      highlights: parsed.error ? [] : buildPreviewHighlights(parsed.prose, parsed.comments),
+      highlightColor: highlightCss(settings.highlightColor, settings.highlightOpacity),
+      fileName: path.basename(document.uri.fsPath),
+    };
+  }
+
+  async handlePreviewIntent(
+    document: vscode.TextDocument,
+    message: unknown,
+    post: (message: PreviewHostMessage) => void
+  ): Promise<void> {
+    const msg = asRecord(message);
+    if (!msg) return;
+    const type = asString(msg.type);
+    switch (type) {
+      case "addComment":
+      case "suggestEdit": {
+        const selection = parsePreviewSelection(msg.selection);
+        if (!selection) return;
+        await this.addFromPreview(
+          document,
+          type === "suggestEdit" ? "suggestion" : "comment",
+          selection,
+          post
+        );
+        return;
+      }
+      case "revealThread": {
+        const id = asString(msg.id);
+        if (id) await this.focusSidebarThread(id);
+        return;
+      }
+      case "openLink": {
+        const href = asString(msg.href);
+        if (href !== undefined) await this.openPreviewLink(href, document);
+        return;
+      }
+      default:
+        return;
+    }
+  }
+
+  private async addFromPreview(
+    document: vscode.TextDocument,
+    kind: "comment" | "suggestion",
+    selection: PreviewSelection,
+    post: (message: PreviewHostMessage) => void
+  ): Promise<void> {
+    const parsed = parseDocument(document.getText());
+    if (parsed.error) {
+      post({
+        type: "notice",
+        level: "error",
+        text: `The tandem-comments block is invalid — please fix the JSON: ${parsed.error}`,
+      });
+      return;
+    }
+    const mapped = mapSelectionToSource(parsed.prose, selection);
+    if (!mapped.ok) {
+      const text =
+        mapped.reason === "empty"
+          ? "Select some text in the preview first."
+          : mapped.reason === "ambiguous"
+            ? "The selection appears more than once in the source — select a longer passage."
+            : "Could not locate the selection in the Markdown source. Select a longer passage inside one paragraph.";
+      post({ type: "notice", level: "error", text });
+      return;
+    }
+    const anchor = makeAnchor(parsed.prose, mapped.start, mapped.end);
+    await this.startDraft(kind, document, anchor);
+    post({ type: "notice", level: "info", text: "Draft opened in the Tandem Comments sidebar." });
+  }
+
+  private async focusSidebarThread(id: string): Promise<void> {
+    this.focusId = id;
+    await this.sidebar.ensureVisible();
+    this.sidebar.postState();
+  }
+
+  private async openPreviewLink(href: string, document: vscode.TextDocument): Promise<void> {
+    const value = href.trim();
+    if (!value || value.startsWith("#")) return;
+    if (/^(https?:|mailto:)/i.test(value)) {
+      await vscode.env.openExternal(vscode.Uri.parse(value));
+      return;
+    }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+      void vscode.window.showWarningMessage("Blocked unsupported link scheme.");
+      return;
+    }
+    const clean = decodeURIComponent(value.split("#")[0].split("?")[0]);
+    if (!clean) return;
+    const target = vscode.Uri.file(path.resolve(path.dirname(document.uri.fsPath), clean));
+    try {
+      const linked = await vscode.workspace.openTextDocument(target);
+      await vscode.window.showTextDocument(linked, { preview: false });
+    } catch {
+      void vscode.window.showWarningMessage(`Could not open link: ${value}`);
+    }
+  }
+
   dispose(): void {
     if (this.refreshTimer) clearTimeout(this.refreshTimer);
     for (const disposable of this.disposables) disposable.dispose();
     this.disposables.length = 0;
     this.sidebar.dispose();
+    this.previews.dispose();
     this.decorations.dispose();
   }
 }

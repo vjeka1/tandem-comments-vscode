@@ -116,6 +116,11 @@ body {
   border-color: var(--vscode-focusBorder);
 }
 
+.card.comment.focused {
+  border-color: var(--vscode-focusBorder);
+  box-shadow: 0 0 0 1px var(--vscode-focusBorder);
+}
+
 .list {
   display: flex;
   flex-direction: column;

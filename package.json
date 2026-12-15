@@ -2,7 +2,7 @@
   "name": "tandem-comments-vscode",
   "displayName": "Tandem Comments",
   "description": "Quote-anchored comments and edit suggestions for Markdown, compatible with obsidian-tandem-comments v0.6.1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "evgenii",
   "license": "MIT",
   "private": true,
@@ -11,6 +11,7 @@
   },
   "main": "./dist/extension.js",
   "activationEvents": [
+    "onCustomEditor:tandemComments.preview",
     "onLanguage:markdown",
     "onView:tandemComments.sidebar"
   ],
@@ -23,9 +24,11 @@
     "package": "npm run typecheck && node esbuild.mjs production && npx --yes @vscode/vsce package --no-dependencies"
   },
   "dependencies": {
-    "@codemirror/state": "^6.5.0"
+    "@codemirror/state": "^6.5.0",
+    "markdown-it": "^15.1.0"
   },
   "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.100.0",
     "esbuild": "^0.28.0",
@@ -91,6 +94,12 @@
         "command": "tandemComments.reanchorFromSelection",
         "title": "Re-anchor Comment to Selection",
         "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.openPreview",
+        "title": "Open Preview with Comments",
+        "category": "Tandem Comments",
+        "icon": "$(open-preview)"
       }
     ],
     "menus": {
@@ -104,6 +113,11 @@
           "command": "tandemComments.suggestEdit",
           "when": "editorHasSelection && editorLangId == markdown",
           "group": "tandem@2"
+        },
+        {
+          "command": "tandemComments.openPreview",
+          "when": "resourceLangId == markdown",
+          "group": "tandem@3"
         }
       ],
       "commandPalette": [
@@ -130,6 +144,17 @@
         {
           "command": "tandemComments.reanchorFromSelection",
           "when": "editorLangId == markdown"
+        },
+        {
+          "command": "tandemComments.openPreview",
+          "when": "editorLangId == markdown"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "tandemComments.openPreview",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@90"
         }
       ]
     },
@@ -285,6 +310,18 @@
           "description": "Per-author color overrides (reserved for the parity milestone)."
         }
       }
-    }
+    },
+    "customEditors": [
+      {
+        "viewType": "tandemComments.preview",
+        "displayName": "Tandem Comments Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "option"
+      }
+    ]
   }
 }

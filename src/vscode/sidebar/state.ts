@@ -48,6 +48,8 @@ export interface SidebarCommentView {
 
 export interface SidebarState {
   file: { uri: string; name: string } | null;
+  /** Thread card to scroll into view and flash (click on a preview highlight). */
+  focusId?: string;
   /** Parse error of the tandem-comments block, if any. Mutations are disabled while set. */
   error?: string;
   showResolved: boolean;
@@ -66,6 +68,7 @@ export interface BuildSidebarStateInput {
   parsed?: ParsedDoc;
   showResolved: boolean;
   draft?: SidebarDraftView;
+  focusId?: string;
   settings: CommentsSettings;
 }
 
@@ -126,9 +129,10 @@ function toView(r: ResolvedComment, settings: CommentsSettings): SidebarCommentV
  * only renders; this function is unit-tested without VS Code.
  */
 export function buildSidebarState(input: BuildSidebarStateInput): SidebarState {
-  const { file, parsed, showResolved, draft, settings } = input;
+  const { file, parsed, showResolved, draft, focusId, settings } = input;
   const base: SidebarState = {
     file,
+    focusId,
     showResolved,
     comments: [],
     totalOpen: 0,

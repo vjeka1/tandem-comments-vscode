@@ -104,7 +104,7 @@
   `exportNameTemplate`, `exportDestination`, `exportFolder`.
   Остальные поля `CommentsSettings` (`colorAuthorNames`, `mentionNames`,
   `timestampDisplay`, `sidebarSortOrder`, `authorColorOverrides`,
-  `showReadingViewIndicator`-аналог, `copyIncludeQuote`) — M3.
+  `showReadingViewIndicator`-аналог, `copyIncludeQuote`) — M4.
 
 ## 4. Данные и протокол
 
@@ -166,7 +166,7 @@ Webview не хранит состояние истины: только ренд
 - CSP: `default-src 'none'; style-src ${webview.cspSource} 'unsafe-inline'; script-src 'nonce-...'`.
 - Карточка: цитата (клик → reveal), бейджи (resolved/orphaned/ambiguous),
   автор + время, текст записей (экранированный, `white-space: pre-wrap`;
-  markdown-рендер — M3), действия, поле ответа, для suggestion — блок
+  markdown-рендер — M4), действия, поле ответа, для suggestion — блок
   «было → станет» + Accept/Decline.
 - Верхняя панель: имя файла, «Show resolved», «Export», кнопка «+ New comment
   on note».
@@ -252,7 +252,7 @@ Smoke (ручной, чек-лист в M2 PR/журнале):
 1. `FoldingRange.collapsedText` отсутствует в API → свёрнутая строка показывает
    `` ```tandem-comments ``, счётчик — в заголовке панели (ADR D13).
 2. Текст тредов в webview в M2 выводится как обычный текст (`white-space: pre-wrap`),
-   без markdown-рендера и `[[wikilinks]]` — перенесено в M3 (как и планировалось
+   без markdown-рендера и `[[wikilinks]]` — перенесено в M4 (как и планировалось
    мастер-спекой §6.3).
 3. `exportFolder`: в VS Code нет «корня вольта», поэтому относительный путь
    считается от папки workspace (абсолютный поддерживается); при отсутствии
@@ -263,6 +263,6 @@ Smoke (ручной, чек-лист в M2 PR/журнале):
 6. `tandemComments.authorName` читается через `legacyAuthorName` из
    `parseCommentsSettings` — отдельного поля в `CommentsSettings` нет.
 
-Не входит в M2 (M3/M4): live re-anchoring при правках текста, mentions,
+Не входит в M2 (M4/M5): live re-anchoring при правках текста, mentions,
 markdown/wikilinks, copy thread, цвета авторов, `skill-export` под VS Code,
 hover; ручная приёмка — `acceptance-checklist.md` (T2.16).

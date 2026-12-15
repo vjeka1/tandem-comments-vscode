@@ -13,14 +13,16 @@ v0.6.1 (MIT). Один и тот же markdown-файл можно открыв�
 | M0 — спеки и каркас | done |
 | M1 — ядро (`src/core`, 231 тест) | done |
 | M2 — расширение MVP | реализовано, `.vsix` установлен; идёт ручная приёмка (`specs/002-extension-mvp/acceptance-checklist.md`) |
-| M3 — паритет с Obsidian | запланировано |
-| M4 — упаковка `.vsix` и приёмка | запланировано |
+| M3 — preview с комментариями (`003-preview`) | реализовано, `.vsix` 0.2.0 установлен; идёт ручная приёмка (§8 спеки) |
+| M4 — паритет с Obsidian | запланировано |
+| M5 — упаковка `.vsix` и приёмка | запланировано |
 
 ## Документация (spec-driven)
 
 - `specs/000-master-spec.md` — мастер-спека: цели, формат, архитектура, ADR.
 - `specs/001-core-port/spec.md` — M1: перенос ядра.
 - `specs/002-extension-mvp/spec.md` — M2: расширение VS Code MVP.
+- `specs/003-preview/spec.md` — M3: preview с комментариями.
 - `specs/tasks.md` — трекер задач и журнал.
 - `AGENTS.md` — правила работы для ИИ-агентов.
 
@@ -32,7 +34,7 @@ npm test          # vitest
 npm run typecheck # tsc --noEmit
 ```
 
-Сборка и установка `.vsix` появятся на этапе M2/M4.
+Сборка: `npm run build` / `npm run build:prod`; упаковка `.vsix` — `npm run package`.
 
 ## Безопасность
 

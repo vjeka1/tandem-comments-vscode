@@ -296,7 +296,10 @@ function renderEntry(
 }
 
 function renderComment(comment: SidebarCommentView, state: SidebarState): HTMLElement {
-  const card = h("div", { class: "card comment" });
+  const card = h("div", {
+    class: "card comment",
+    attrs: { "data-comment-id": comment.id },
+  });
   if (comment.quote !== null) {
     const quote = h("button", {
       class: "quote quote-link",
@@ -437,6 +440,11 @@ function renderList(root: HTMLElement, state: SidebarState): void {
   root.append(list);
 }
 
+function percentForSelector(value: string): string {
+  if (typeof CSS !== "undefined" && CSS.escape) return CSS.escape(value);
+  return value.replace(/"/g, '\\"');
+}
+
 function draftKeyOf(current: SidebarState | null): string | null {
   return current?.draft ? `${current.draft.kind}\u0000${current.draft.quote ?? ""}` : null;
 }
@@ -466,6 +474,15 @@ function render(): void {
     focusInput(current.draft.kind === "suggestion" ? "draft:replacement" : "draft:text");
   } else if (!restored && editing) {
     focusInput(`edit:${editing.id}:${editing.index}`);
+  }
+  if (current.focusId) {
+    const card = document.querySelector<HTMLElement>(
+      `[data-comment-id="${percentForSelector(current.focusId)}"]`
+    );
+    if (card) {
+      card.scrollIntoView({ block: "nearest" });
+      card.classList.add("focused");
+    }
   }
 }
 

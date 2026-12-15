@@ -67,28 +67,33 @@ export class WorkspaceEdit {
 }
 
 export class Uri {
-  private constructor(private readonly path: string) {}
+  private constructor(
+    private readonly value: string,
+    private readonly isFile: boolean
+  ) {}
 
   static file(path: string): Uri {
-    return new Uri(path);
+    return new Uri(path, true);
   }
 
   static joinPath(base: Uri, ...parts: string[]): Uri {
-    return new Uri([base.path, ...parts].join("/").replace(/\/+/g, "/"));
+    return new Uri([base.value, ...parts].join("/").replace(/\/+/g, "/"), base.isFile);
   }
 
   static parse(value: string): Uri {
-    return new Uri(value.replace(/^file:\/\//, ""));
+    return new Uri(value.replace(/^file:\/\//, ""), value.startsWith("file://"));
   }
 
   get fsPath(): string {
-    return this.path;
+    return this.value;
   }
 
   toString(): string {
-    return `file://${this.path}`;
+    return this.isFile ? `file://${this.value}` : this.value;
   }
 }
+
+export const ViewColumn = { Active: -1, Beside: -2, One: 1, Two: 2, Three: 3 } as const;
 
 interface DisposableLike {
   dispose(): void;
@@ -147,7 +152,13 @@ export const state = {
   commands: new Map<string, (...args: unknown[]) => unknown>(),
   executedCommands: [] as { command: string; args: unknown[] }[],
   webviewProviders: new Map<string, { resolveWebviewView(view: unknown): void }>(),
+  customEditorProviders: new Map<
+    string,
+    { resolveCustomTextEditor(document: unknown, panel: unknown): void }
+  >(),
   foldingProviders: [] as { provideFoldingRanges(doc: unknown): unknown }[],
+  openedExternal: [] as string[],
+  workspaceFolders: undefined as unknown,
   warnings: [] as string[],
   infos: [] as string[],
   errors: [] as string[],
@@ -171,7 +182,10 @@ export const state = {
     this.commands.clear();
     this.executedCommands = [];
     this.webviewProviders.clear();
+    this.customEditorProviders.clear();
     this.foldingProviders = [];
+    this.openedExternal = [];
+    this.workspaceFolders = undefined;
     this.warnings = [];
     this.infos = [];
     this.errors = [];
@@ -207,7 +221,18 @@ export const workspace = {
     state.openTextDocumentListeners.push(listener);
     return disposable();
   },
+  get workspaceFolders(): unknown {
+    return state.workspaceFolders;
+  },
   getWorkspaceFolder: (_uri: unknown): undefined => undefined,
+  openTextDocument: async (uri: Uri): Promise<unknown> => {
+    const target = uri.toString();
+    const found = state.textDocuments.find(
+      (document) => (document as { uri: { toString(): string } }).uri.toString() === target
+    );
+    if (found) return found;
+    throw new Error(`no such document: ${target}`);
+  },
   fs: {
     createDirectory: async (): Promise<void> => undefined,
     writeFile: async (uri: Uri, content: Uint8Array): Promise<void> => {
@@ -243,6 +268,13 @@ export const window = {
     state.webviewProviders.set(id, provider);
     return disposable();
   },
+  registerCustomEditorProvider: (
+    id: string,
+    provider: { resolveCustomTextEditor(document: unknown, panel: unknown): void }
+  ): DisposableLike => {
+    state.customEditorProviders.set(id, provider);
+    return disposable();
+  },
   showWarningMessage: (message: string, ...rest: unknown[]): Promise<string | undefined> => {
     state.warnings.push(message);
     const options = rest.length > 0 && typeof rest[0] === "object" ? (rest[0] as { modal?: boolean }) : undefined;
@@ -264,6 +296,13 @@ export const window = {
     return state.visibleTextEditors.find(
       (editor) => (editor as { document?: unknown }).document === document
     );
+  },
+};
+
+export const env = {
+  openExternal: async (uri: Uri): Promise<boolean> => {
+    state.openedExternal.push(uri.toString());
+    return true;
   },
 };
 

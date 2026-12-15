@@ -31,5 +31,18 @@ await build({
   logLevel: "info",
 });
 
+await build({
+  entryPoints: ["src/webview/preview.ts"],
+  bundle: true,
+  platform: "browser",
+  format: "iife",
+  target: "es2020",
+  outfile: "dist/preview.js",
+  sourcemap: !prod,
+  minify: prod,
+  logLevel: "info",
+});
+
 copyFileSync("src/webview/main.css", "dist/webview.css");
+copyFileSync("src/webview/preview.css", "dist/preview.css");
 console.log(`Built ${prod ? "production" : "development"} bundles in dist/`);
