@@ -7,25 +7,284 @@
   "license": "MIT",
   "private": true,
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.100.0"
   },
   "main": "./dist/extension.js",
   "activationEvents": [
-    "onLanguage:markdown"
+    "onLanguage:markdown",
+    "onView:tandemComments.sidebar"
   ],
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs production",
+    "package": "npm run typecheck && node esbuild.mjs production && npx --yes @vscode/vsce package --no-dependencies"
   },
   "dependencies": {
     "@codemirror/state": "^6.5.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "@types/vscode": "^1.150.0",
+    "@types/vscode": "^1.100.0",
     "esbuild": "^0.28.0",
     "typescript": "^5.4.5",
     "vitest": "^4.1.8"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tandemComments",
+          "title": "Tandem Comments",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "tandemComments": [
+        {
+          "id": "tandemComments.sidebar",
+          "name": "Comments",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tandemComments.addComment",
+        "title": "Add Comment",
+        "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.addNoteComment",
+        "title": "Add Comment to Note",
+        "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.suggestEdit",
+        "title": "Suggest Edit",
+        "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.openSidebar",
+        "title": "Open Comment Sidebar",
+        "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.toggleResolved",
+        "title": "Toggle Resolved Threads",
+        "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.removeResolved",
+        "title": "Remove Resolved Threads from File",
+        "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.exportComments",
+        "title": "Export Review Threads of Active File",
+        "category": "Tandem Comments"
+      },
+      {
+        "command": "tandemComments.reanchorFromSelection",
+        "title": "Re-anchor Comment to Selection",
+        "category": "Tandem Comments"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tandemComments.addComment",
+          "when": "editorHasSelection && editorLangId == markdown",
+          "group": "tandem@1"
+        },
+        {
+          "command": "tandemComments.suggestEdit",
+          "when": "editorHasSelection && editorLangId == markdown",
+          "group": "tandem@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tandemComments.addComment",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "tandemComments.addNoteComment",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "tandemComments.suggestEdit",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "tandemComments.removeResolved",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "tandemComments.exportComments",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "tandemComments.reanchorFromSelection",
+          "when": "editorLangId == markdown"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tandemComments.addComment",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "Tandem Comments",
+      "properties": {
+        "tandemComments.authorName": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "Display name for comments and replies on this device. Leave empty to use your OS account name. Not synced, like the upstream plugin's device-local override."
+        },
+        "tandemComments.highlightColor": {
+          "type": "string",
+          "default": "#ffd54a",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "markdownDescription": "Highlight color (`#rrggbb`) for quoted passages with open comments."
+        },
+        "tandemComments.highlightOpacity": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "maximum": 80,
+          "description": "Highlight opacity in percent (10–80)."
+        },
+        "tandemComments.schemaHint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the three // schema hint lines in the tandem-comments block."
+        },
+        "tandemComments.resolveBehavior": {
+          "type": "string",
+          "enum": [
+            "remove",
+            "keep"
+          ],
+          "enumDescriptions": [
+            "Remove threads from the file when resolved (clean files, default).",
+            "Keep threads as resolved history."
+          ],
+          "default": "remove",
+          "description": "What resolving a thread does."
+        },
+        "tandemComments.showResolvedByDefault": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show resolved threads in the sidebar by default (only applies when resolveBehavior is \"keep\")."
+        },
+        "tandemComments.submitShortcut": {
+          "type": "string",
+          "enum": [
+            "enter",
+            "mod-enter"
+          ],
+          "enumDescriptions": [
+            "Enter sends; Shift+Enter inserts a line break.",
+            "Cmd/Ctrl+Enter sends; Enter inserts a line break."
+          ],
+          "default": "enter",
+          "description": "Keyboard shortcut that submits comments and replies."
+        },
+        "tandemComments.confirmDestructiveActions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for confirmation before removing threads or replies."
+        },
+        "tandemComments.autoFoldBlock": {
+          "type": "boolean",
+          "default": true,
+          "description": "Collapse the tandem-comments block automatically when a Markdown editor opens."
+        },
+        "tandemComments.sidebarSortOrder": {
+          "type": "string",
+          "enum": [
+            "document",
+            "newest",
+            "oldest"
+          ],
+          "default": "document",
+          "description": "Order of threads in the sidebar."
+        },
+        "tandemComments.timestampDisplay": {
+          "type": "string",
+          "enum": [
+            "full",
+            "compact",
+            "relative",
+            "hidden"
+          ],
+          "default": "full",
+          "description": "How timestamps are shown in the sidebar."
+        },
+        "tandemComments.mentionNames": {
+          "type": "string",
+          "default": "",
+          "description": "Comma-separated mention names for @-autocomplete (reserved for the parity milestone)."
+        },
+        "tandemComments.colorAuthorNames": {
+          "type": "boolean",
+          "default": true,
+          "description": "Color author names by author (reserved for the parity milestone)."
+        },
+        "tandemComments.copyIncludeQuote": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the quoted passage when copying a thread (reserved for the parity milestone)."
+        },
+        "tandemComments.exportNameTemplate": {
+          "type": "string",
+          "default": "{{filename}} – Comments",
+          "description": "File name template for exported review notes ({{filename}}, {{date}})."
+        },
+        "tandemComments.exportScope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "open"
+          ],
+          "default": "all",
+          "description": "Which threads are written to the export note."
+        },
+        "tandemComments.exportDestination": {
+          "type": "string",
+          "enum": [
+            "source",
+            "folder"
+          ],
+          "default": "source",
+          "description": "Write exports next to the source file or into the configured folder."
+        },
+        "tandemComments.exportFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Export folder: absolute, or relative to the workspace folder."
+        },
+        "tandemComments.authorColorOverrides": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "description": "Per-author color overrides (reserved for the parity milestone)."
+        }
+      }
+    }
   }
 }

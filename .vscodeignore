@@ -1,0 +1,15 @@
+src/**
+tests/**
+specs/**
+third_party/**
+node_modules/**
+AGENTS.md
+tsconfig.json
+vitest.config.mts
+esbuild.mjs
+package-lock.json
+**/*.map
+**/*.ts
+.DS_Store
+.gitignore
+*.vsix

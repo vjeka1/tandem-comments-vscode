@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Статус | approved (2026-12-15) |
+| Статус | implemented (2026-12-15), ручная приёмка — см. `acceptance-checklist.md` |
 | Дата | 2026-12-15 |
 | Родительская спека | `specs/000-master-spec.md` (§5–§8) |
 | Зависимость | M1 завершён (`src/core` + 231 тест) |
@@ -83,7 +83,7 @@
 ## 3. Манифест расширения (проект)
 
 - `name`: `tandem-comments-vscode`, `displayName`: `Tandem Comments`,
-  `publisher`: `evgenii`, `version`: `0.1.0`, `engines.vscode`: `^1.85.0`,
+  `publisher`: `evgenii`, `version`: `0.1.0`, `engines.vscode`: `^1.100.0` (собираем против `@types/vscode` 1.150.0; локально VS Code 1.150.0),
   `main`: `./dist/extension.js`, `activationEvents`: `onLanguage:markdown`.
 - `contributes.viewsContainers.activitybar`: `tandemComments` (иконка
   `media/activity.svg`), title `Tandem Comments`.
@@ -221,3 +221,48 @@ Smoke (ручной, чек-лист в M2 PR/журнале):
 | 3 | Подсветка `resolved`-якорей | **Нет**, как в upstream: подсвечиваются только `open` + `resolved`-без-`ambiguous` |
 | 4 | `tandemComments.authorName` | **Как в upstream** (device-local, не синхронизируется): `scope: "application"` в `contributes.configuration`, без workspace-переопределения |
 | 5 | Правка записи сохраняет исходного автора и `ts` | **Да**, как в upstream (`editThreadEntry` с проверкой `expected`) |
+
+
+## 9. Статус реализации (2026-12-15)
+
+Реализовано (T2.1–T2.15, T2.17):
+
+- `src/vscode/`: `extension.ts`, `controller.ts`, `document-service.ts`,
+  `decorations.ts`, `folding.ts`, `settings.ts`, `config-model.ts`,
+  `messages.ts`, `minimal-edit.ts`, `sidebar/state.ts`, `sidebar/provider.ts`.
+- `src/webview/`: `main.ts`, `main.css`; `media/activity.svg`.
+- `package.json`: `contributes` (activity bar container + webview view,
+  8 команд, `editor/context`, `commandPalette`, keybinding `cmd+alt+m` /
+  `ctrl+alt+m`, 19 настроек `tandemComments.*`, `authorName` со `scope: application`),
+  `engines.vscode ^1.100.0` (требование vsce к `@types/vscode` 1.150.0).
+- `esbuild.mjs`: `dist/extension.js` (CJS, external `vscode`),
+  `dist/webview.js` (IIFE), `dist/webview.css`.
+- Тесты: **22 файла / 271 тест** (231 upstream + 40 новых: `minimal-edit` 6,
+  `config-model` 4, `sidebar-state` 7, `decorations` 2, `document-service` 6,
+  `controller` 14). `controller.test.ts` — интеграционный прогон активации,
+  команд, webview-интентов и applyEdit на моке `vscode`.
+- Сборка: `dist/extension.js` 84.06 КБ, `dist/webview.js` 8.25 КБ,
+  `dist/webview.css` 6.26 КБ; `.vsix` — **38.09 КБ**, 10 файлов.
+  В prod-бандле нет `fetch`/`child_process`/`eval`/URL.
+- `.vsix` установлен в локальный VS Code 1.150.0 как
+  `evgenii.tandem-comments-vscode@0.1.0`.
+
+Отклонения от плана:
+
+1. `FoldingRange.collapsedText` отсутствует в API → свёрнутая строка показывает
+   `` ```tandem-comments ``, счётчик — в заголовке панели (ADR D13).
+2. Текст тредов в webview в M2 выводится как обычный текст (`white-space: pre-wrap`),
+   без markdown-рендера и `[[wikilinks]]` — перенесено в M3 (как и планировалось
+   мастер-спекой §6.3).
+3. `exportFolder`: в VS Code нет «корня вольта», поэтому относительный путь
+   считается от папки workspace (абсолютный поддерживается); при отсутствии
+   workspace — от папки исходного файла.
+4. Добавлена команда `tandemComments.reanchorFromSelection` (QuickPick
+   orphaned/ambiguous тредов) — в исходной спеке была только кнопка в карточке.
+5. В заголовке панели добавлена кнопка «+ Note comment» (S3).
+6. `tandemComments.authorName` читается через `legacyAuthorName` из
+   `parseCommentsSettings` — отдельного поля в `CommentsSettings` нет.
+
+Не входит в M2 (M3/M4): live re-anchoring при правках текста, mentions,
+markdown/wikilinks, copy thread, цвета авторов, `skill-export` под VS Code,
+hover; ручная приёмка — `acceptance-checklist.md` (T2.16).

@@ -88,8 +88,8 @@ VS Code. Существующие расширения Marketplace (`Fr4nZ82.com
 8. **Минимум зависимостей.** Runtime: `@codemirror/state` (чистый JS, нужен для
    1:1 порта reanchor/store) и `markdown-it` (рендер текста тредов, M3).
    Остальное — devDependencies. UI webview — vanilla TS, без фреймворков.
-9. **Совместимость с локальным VS Code.** `engines.vscode` подобрать при M2 по
-   доступным API (ориентир `^1.85.0`), проверить на установленном 1.150.0.
+9. **Совместимость с локальным VS Code.** `engines.vscode: ^1.100.0`
+   (`@types/vscode` 1.150.0, требование vsce); проверено на установленном VS Code 1.150.0.
 10. **SDD-процесс.** Работаем по `AGENTS.md`: спека → задачи → реализация →
     проверка → обновление трекера.
 
@@ -275,10 +275,11 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 
 ### M2 — Расширение MVP (см. `002-extension-mvp/spec.md`)
 
-- [ ] Установка `.vsix`; команды, контекстное меню, панель, подсветка, folding;
-      добавление/ответ/правка/удаление/резолв; suggest + accept/decline; черновики;
-      re-anchor orphan; базовые настройки; экспорт треда/accept-parity.
-- [ ] Ручная приёмка на копии реального файла + round-trip с Obsidian.
+- [x] Команды, контекстное меню, панель, подсветка, folding; добавление/ответ/
+      правка/удаление/резолв; suggest + accept/decline; черновики; re-anchor orphan;
+      базовые настройки; экспорт; `.vsix` собран (38 КБ) и установлен.
+- [ ] Ручная приёмка на копии реального файла + round-trip с Obsidian
+      (`acceptance-checklist.md`).
 
 ### M3 — Паритет и полировка (`specs/003-parity/spec.md`, пишется перед стартом)
 
