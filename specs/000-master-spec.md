@@ -230,7 +230,7 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | `extension.ts` | `activate`/`deactivate`, регистрация провайдеров и команд, подписки |
 | `document-service.ts` | чтение активного markdown-документа, `mutateDocument` (parse→mutate→serialize→`WorkspaceEdit`), очередь мутаций, минимальные правки (`minimalEdit`) |
 | `decorations.ts` | `TextEditorDecorationType` по настройкам; диапазоны открытых разрешимых якорей; обновление по debounce |
-| `folding.ts` | `FoldingRangeProvider` для блока `tandem-comments` (+ `collapsedText` «💬 N»); авто-фолд по настройке |
+| `folding.ts` | `FoldingRangeProvider` для блока `tandem-comments`; авто-фолд по настройке `autoFoldBlock` |
 | `sidebar/provider.ts` | `WebviewViewProvider`: state → webview, intents → `DocumentService` |
 | `sidebar/state.ts` | чистая функция `buildSidebarState(ParsedDoc, opts)` (тестируется без VS Code) |
 | `commands.ts` | addComment / addNoteComment / suggestEdit / openSidebar / toggleResolved / removeResolved / exportComments / reanchor |
@@ -245,7 +245,7 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | Плагин `Plugin` + `addCommand` | `activate()` + `contributes.commands` | M2 |
 | `ItemView` сайдбар | `WebviewViewProvider` (activity bar container) | M2 |
 | CM6 `ViewPlugin` подсветка | `TextEditorDecorationType` + `editor.setDecorations()` | M2 |
-| `hidden-block.ts` (скрытие блока) | `FoldingRangeProvider` + авто-фолд | M2 |
+| `hidden-block.ts` (скрытие блока) | `FoldingRangeProvider` + авто-фолд (`collapsedText` недоступен, D13) | M2 |
 | `editor-menu` / `file-menu` | `menus.editor/context` | M2 |
 | `Notice` | `window.showInformationMessage` / `showWarningMessage` | M2 |
 | `confirmAction` (Modal) | `showWarningMessage(..., { modal: true })` | M2 |
@@ -334,6 +334,7 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | D10 | Сеть/телеметрия запрещены | безопасность и приватность рабочих файлов |
 | D11 | `detectOsUsername` и `skill-export` — сохраняем upstream-код с `require` (M1), адаптация в M3 | ядро 1:1; в Node extension host `require` доступен |
 | D12 | M1 не включает Obsidian-специфичные `callout/table/widget-highlight`, `hidden-block`, `editor-extension`, `reading-view`, `sidebar`, `settings`, `main` | заменяются адаптерами VS Code в M2 |
+| D13 | Folding блока без кастомного `collapsedText` (API в `@types/vscode` 1.150 отсутствует) | свёрнутая строка показывает `` ```tandem-comments ``; счётчик тредов — в заголовке панели |
 
 ## 11. Приложение: карта модулей upstream
 

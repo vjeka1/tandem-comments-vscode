@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Статус | draft — уточняется перед стартом M2 |
+| Статус | approved (2026-12-15) |
 | Дата | 2026-12-15 |
 | Родительская спека | `specs/000-master-spec.md` (§5–§8) |
 | Зависимость | M1 завершён (`src/core` + 231 тест) |
@@ -212,12 +212,12 @@ Smoke (ручной, чек-лист в M2 PR/журнале):
 | T2.16 | Ручная приёмка + round-trip Obsidian; фиксация результатов |
 | T2.17 | Обновить спеку M2 до `approved`/`done`, трекер, журнал; коммит |
 
-## 8. Открытые вопросы (закрыть до старта M2)
+## 8. Решения по открытым вопросам (закрыты 2026-12-15)
 
-1. Точный набор и названия команд/меню и нужны ли дефолтные keybindings
-   (предложение: `cmd+alt+m` / `ctrl+alt+m` для Add Comment, остальное — палитра).
-2. Авто-фолд блока: включён по умолчанию (`autoFoldBlock: true`) или выключен?
-3. Показывать ли `resolved`-якоря в редакторе (предложение: нет, как в upstream).
-4. Нужен ли `tandemComments.authorName` в workspace-настройках или только
-   user-scope (предложение: `scope: "window"`, без machine-overridable).
-5. Автор для существующих записей при edit: сохраняется (как в upstream) — да.
+| # | Вопрос | Решение |
+|---|---|---|
+| 1 | Дефолтные keybindings | **Да.** Add Comment: `cmd+alt+m` (mac) / `ctrl+alt+m` (win/linux), `when: editorTextFocus && editorLangId == markdown`. Остальные команды — через палитру |
+| 2 | Авто-фолд блока (`autoFoldBlock`) | **`true` по умолчанию**, отключается настройкой |
+| 3 | Подсветка `resolved`-якорей | **Нет**, как в upstream: подсвечиваются только `open` + `resolved`-без-`ambiguous` |
+| 4 | `tandemComments.authorName` | **Как в upstream** (device-local, не синхронизируется): `scope: "application"` в `contributes.configuration`, без workspace-переопределения |
+| 5 | Правка записи сохраняет исходного автора и `ts` | **Да**, как в upstream (`editThreadEntry` с проверкой `expected`) |

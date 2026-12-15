@@ -29,8 +29,8 @@
 
 ## M2 — Расширение MVP (`specs/002-extension-mvp/spec.md`)
 
-Задачи T2.1–T2.17 — см. спеку M2 (§7). До старта M2 спеку перевести из `draft`
-в `approved` и закрыть открытые вопросы (§8).
+Спека M2 переведена в `approved` 2026-12-15, вопросы §8 закрыты. Задачи
+T2.1–T2.17 — см. спеку M2 (§7).
 
 ## M3 — Паритет (спека создаётся перед стартом)
 
@@ -62,4 +62,5 @@
 |---|---|---|---|
 | 2026-12-15 | T0.1–T0.4 | Создана мастер-спека, спека M1, черновик M2, трекер, AGENTS/README/.gitignore | ревью |
 | 2026-12-15 | T0.5–T0.7 | Снапшот upstream v0.6.1 в `third_party/`, LICENSE, THIRD_PARTY_NOTICES; каркас `package.json`/`tsconfig`/`vitest.config`; `git init` | файлы на месте |
+| 2026-12-15 | M2 spec | Закрыты вопросы §8 (keybindings, autoFoldBlock=true, resolved не подсвечивать, authorName application-scope, edit сохраняет автора); спека M2 → approved; ADR D13 (нет collapsedText) | ревью пользователя |
 | 2026-12-15 | T1.1–T1.6 | 14 модулей → `src/core/` (побайтово = upstream), 16 тестов → `tests/` (импорты на `../src/core/`) | `npm test` 16/231 passed; `npm run typecheck` 0 ошибок; запрещённых импортов нет; `npm install` 76 МБ node_modules |
