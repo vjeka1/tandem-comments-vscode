@@ -299,10 +299,25 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
   wikilinks в сайдбаре, copy/export, сортировки/таймстампы, цвета авторов,
   подтверждения, skill export, полировка UX.
 
-### M5 — Упаковка, установка, приёмка
+### M5 — Упаковка, установка, приёмка, публикация
 
-- `vsce package` → `.vsix`, установка в локальный VS Code, README, чек-лист
-  ручной приёмки, прогон по копии файлов вольта, проверка отсутствия сети.
+- [x] `vsce package` → `.vsix` (`tandem-comments-vscode-0.2.0.vsix`, 91.26 КБ,
+      12 файлов), `.vscodeignore`; установка в локальный VS Code 1.150.0
+      (`evgenii.tandem-comments-vscode@0.2.0`).
+- [x] Публичные материалы: README (EN, по образцу upstream), CONTRIBUTING,
+      CHANGELOG, LICENSE с атрибуцией upstream, THIRD_PARTY_NOTICES (Leon
+      Pawelzik / @codemirror/state / markdown-it), `.vscode/launch.json` (F5).
+- [x] Манифест: `repository`/`bugs`/`homepage`/`keywords`/`categories`;
+      reserved-настройки M4 (`mentionNames`, `colorAuthorNames`,
+      `copyIncludeQuote`, `authorColorOverrides`) убраны из публичного конфига.
+- [x] GitHub Actions: `ci.yml` (push/PR — typecheck, tests, prod build) и
+      `release.yml` (tag `v*` — tests, build, `vsce package`, build provenance
+      attestation, draft release с `.vsix`), по образцу upstream `release.yml`.
+- [ ] Push в `github.com/vjeka1/tandem-comments-vscode` (`main` + тег `v0.2.0`):
+      требуется создать пустой публичный репозиторий на GitHub (SSH-ключ
+      `vjeka1` уже авторизован; локальный тег `v0.2.0` создан).
+- [ ] После пуша: проверить draft release (`.vsix` приложен), установить из
+      релиза, закрыть ручную приёмку M2/M3.
 
 ## 8. Тестирование
 

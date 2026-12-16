@@ -62,6 +62,7 @@ grep -rnE "fetch\(|https?://|child_process|eval\(" src dist | grep -v "\.map"   
 
 | Путь | Что там |
 |---|---|
+| `.github/workflows/` | CI (`ci.yml`) и релиз по тегу `v*` (`release.yml` → draft release с `.vsix`) |
 | `specs/000-master-spec.md` | мастер-спека: цели, границы, формат, архитектура, ADR |
 | `specs/tasks.md` | единый трекер задач + журнал |
 | `specs/001-core-port/` | M1: ядро |

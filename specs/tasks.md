@@ -83,14 +83,19 @@
 | T4.8 | `skill-export` под VS Code (текст/пути) | [ ] |
 | T4.9 | Полировка UX: hover, кнопки, empty states | [ ] |
 
-## M5 — Упаковка и приёмка
+## M5 — Упаковка, приёмка и публикация
 
-| ID | Задача | Статус |
-|---|---|---|
-| T5.1 | `vsce package` → `.vsix`, `.vscodeignore`, `README` | [~] (базовая упаковка в M2) |
-| T5.2 | Установка в локальный VS Code, smoke-чек-лист на копии файлов вольта | [~] (`acceptance-checklist.md`) |
-| T5.3 | Round-trip с Obsidian (v0.6.1), проверка CRLF/emoji/больших файлов | [ ] |
-| T5.4 | Аудит безопасности `dist/` (нет сети/шеллов), итоговая приёмка | [ ] |
+| ID | Задача | Проверка | Статус |
+|---|---|---|---|
+| T5.0a | Публичные материалы: README (EN), CONTRIBUTING, CHANGELOG, LICENSE с атрибуцией, THIRD_PARTY_NOTICES, `.vscode/launch.json` | ревью | [x] |
+| T5.0b | Манифест: `repository`/`bugs`/`homepage`/`keywords`/`categories`; убраны reserved-настройки M4 | `vsce package` без ошибок | [x] |
+| T5.0c | GitHub Actions: `ci.yml`, `release.yml` (tag `v*` → tests/build/`vsce package`/attestation/draft release) | YAML + локальный `npm run package` | [x] |
+| T5.0d | Коммит + локальный тег `v0.2.0`; создать репо `vjeka1/tandem-comments-vscode` и запушить `main` + тег | `git ls-remote` / GitHub | [~] нужен пустой репо на GitHub |
+| T5.0e | Проверить draft release: `.vsix` в ассетах, установить из релиза | GitHub Releases | [ ] |
+| T5.1 | `vsce package` → `.vsix` (0.2.0, 91.26 КБ, 12 файлов), `.vscodeignore` | `npm run package` | [x] |
+| T5.2 | Установка в локальный VS Code, smoke-чек-лист на копии файлов вольта | `acceptance-checklist.md` | [~] ожидает пользователя |
+| T5.3 | Round-trip с Obsidian (v0.6.1), проверка CRLF/emoji/больших файлов | ручной прогон | [ ] |
+| T5.4 | Аудит безопасности prod-бандлов (нет сети/шеллов/eval) | grep: чисто | [x] |
 
 ## Журнал
 
@@ -101,6 +106,8 @@
 | 2026-12-15 | T2.1–T2.15, T2.17 | Реализованы адаптеры VS Code и webview, манифест, `esbuild.mjs`; +40 тестов (всего 22 файла / 271); prod-бандл extension 84.06 КБ + webview 8.25 КБ; `.vsix` 38.09 КБ (10 файлов) собран и установлен как `evgenii.tandem-comments-vscode@0.1.0` | `npm test` 22/271 passed; `npm run typecheck` 0; `npm run build:prod`; `vsce package`; prod-бандл без `fetch`/`child_process`/`eval`/URL |
 | 2026-12-15 | T2.16 | Ручная приёмка по `specs/002-extension-mvp/acceptance-checklist.md` | [~] ожидает пользователя |
 | 2026-12-15 | P2–P11 | Реализован preview с комментариями: `preview/{types,mapping,render,provider}`, `webview/preview.{ts,css}`, PreviewHost в контроллере, `focusId` в сайдбаре, манифест (`customEditors`, `openPreview`, меню), мок `vscode`; +38 тестов (всего 26 файлов / 309); prod-бандл extension 193 КБ + preview 3.95 КБ, `.vsix` 85.99 КБ, установлен 0.2.0 | `npm test` 26/309 passed; `npm run typecheck` 0; `npm run package`; бандлы без `fetch`/`child_process`/`eval` |
+| 2026-12-15 | T5.0a–T5.0c, T5.1, T5.4 | Публичные материалы (README EN, CONTRIBUTING, CHANGELOG, LICENSE с атрибуцией, THIRD_PARTY_NOTICES, launch.json), metadata манифеста (repository и др., убраны reserved-настройки), CI + release workflow (аналог upstream), `.vsix` 0.2.0 пересобран (91.26 КБ) и переустановлен, старый 0.1.0 удалён | `npm run typecheck` 0; `npm test` 26/309; `npm run package`; `code --install-extension` → 0.2.0; prod-бандлы без `fetch`/`child_process`/`eval` |
+| 2026-12-15 | T5.0d | Коммит публикации и локальный тег `v0.2.0`; пуш ожидает создания пустого репозитория `vjeka1/tandem-comments-vscode` (или токена) | git log/tag; GitHub 404 |
 | 2026-12-15 | P12 | Спека `003-preview` §9 (статус/отклонения), мастер-спека (M3 done, M4/M5), трекер, README, коммит | ручная приёмка §8 ожидает пользователя |
 | 2026-12-15 | P1 | Пользователь запросил комментарии в preview; создана отдельная спека `specs/003-preview/spec.md`; мастер-спека и трекер перенумерованы (M3 preview, M4 паритет, M5 упаковка) | спека создана |
 | 2026-12-15 | M2 spec | Закрыты вопросы §8 (keybindings, autoFoldBlock=true, resolved не подсвечивать, authorName application-scope, edit сохраняет автора); спека M2 → approved; ADR D13 (нет collapsedText) | ревью пользователя |

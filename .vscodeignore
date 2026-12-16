@@ -3,7 +3,9 @@ tests/**
 specs/**
 third_party/**
 node_modules/**
+.github/**
 AGENTS.md
+CONTRIBUTING.md
 tsconfig.json
 vitest.config.mts
 esbuild.mjs
@@ -13,3 +15,5 @@ package-lock.json
 .DS_Store
 .gitignore
 *.vsix
+.vscode/**
+CHANGELOG.md

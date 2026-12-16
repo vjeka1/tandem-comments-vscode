@@ -5,7 +5,6 @@
   "version": "0.2.0",
   "publisher": "evgenii",
   "license": "MIT",
-  "private": true,
   "engines": {
     "vscode": "^1.100.0"
   },
@@ -255,21 +254,6 @@
           "default": "full",
           "description": "How timestamps are shown in the sidebar."
         },
-        "tandemComments.mentionNames": {
-          "type": "string",
-          "default": "",
-          "description": "Comma-separated mention names for @-autocomplete (reserved for the parity milestone)."
-        },
-        "tandemComments.colorAuthorNames": {
-          "type": "boolean",
-          "default": true,
-          "description": "Color author names by author (reserved for the parity milestone)."
-        },
-        "tandemComments.copyIncludeQuote": {
-          "type": "boolean",
-          "default": true,
-          "description": "Include the quoted passage when copying a thread (reserved for the parity milestone)."
-        },
         "tandemComments.exportNameTemplate": {
           "type": "string",
           "default": "{{filename}} – Comments",
@@ -297,17 +281,6 @@
           "type": "string",
           "default": "",
           "description": "Export folder: absolute, or relative to the workspace folder."
-        },
-        "tandemComments.authorColorOverrides": {
-          "type": "object",
-          "default": {},
-          "additionalProperties": {
-            "type": [
-              "string",
-              "number"
-            ]
-          },
-          "description": "Per-author color overrides (reserved for the parity milestone)."
         }
       }
     },
@@ -323,5 +296,26 @@
         "priority": "option"
       }
     ]
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vjeka1/tandem-comments-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vjeka1/tandem-comments-vscode/issues"
+  },
+  "homepage": "https://github.com/vjeka1/tandem-comments-vscode#readme",
+  "keywords": [
+    "markdown",
+    "comments",
+    "review",
+    "code-review",
+    "annotations",
+    "obsidian",
+    "tandem-comments",
+    "suggestions"
+  ],
+  "categories": [
+    "Other"
+  ]
 }
