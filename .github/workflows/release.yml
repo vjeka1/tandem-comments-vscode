@@ -13,8 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,9 +41,8 @@ jobs:
         with:
           subject-path: "tandem-comments-vscode-*.vsix"
 
-      - name: Publish to Visual Studio Marketplace
-        if: ${{ env.VSCE_PAT != '' }}
-        run: npx --yes @vscode/vsce publish --no-dependencies --pat "$VSCE_PAT"
+      - name: Publish to Visual Studio Marketplace (Trusted Publishing / OIDC)
+        run: npx --yes @vscode/vsce publish --oidc --packagePath tandem-comments-vscode-*.vsix
 
       - name: Create draft release
         env:

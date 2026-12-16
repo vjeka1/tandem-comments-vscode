@@ -2,7 +2,7 @@
   "name": "tandem-comments-vscode",
   "displayName": "Tandem Comments",
   "description": "Quote-anchored comments and edit suggestions for Markdown, compatible with obsidian-tandem-comments v0.6.1",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "vjeka1",
   "license": "MIT",
   "engines": {
