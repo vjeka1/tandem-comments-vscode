@@ -5,7 +5,8 @@
 
 ## Порядок работы
 
-1. Прочитай `specs/000-master-spec.md` (§4 ограничения, §5 формат, §6 архитектура).
+1. Прочитай `specs/000-master-spec.md` (§4 ограничения, §5 формат, §6 архитектура)
+   и `docs/PROJECT-CONTEXT.md` (как всё устроено, как деплоить).
 2. Найди текущий милстоун в `specs/tasks.md` и его спеку в `specs/NNN-*/spec.md`.
 3. Перед реализацией убедись, что спека милстоуна в статусе `approved`; если
    `draft` — сначала уточни/закрой открытые вопросы вместе с пользователем.
@@ -65,6 +66,7 @@ grep -rnE "fetch\(|https?://|child_process|eval\(" src dist | grep -v "\.map"   
 | `.github/workflows/` | CI (`ci.yml`) и релиз по тегу `v*` (`release.yml` → draft release с `.vsix`; публикация в Marketplace при секрете `VSCE_PAT`) |
 | `specs/000-master-spec.md` | мастер-спека: цели, границы, формат, архитектура, ADR |
 | `specs/tasks.md` | единый трекер задач + журнал |
+| `docs/PROJECT-CONTEXT.md` | контекст проекта: путь, архитектура, деплой (Marketplace/OIDC), доработка, доступы |
 | `specs/001-core-port/` | M1: ядро |
 | `specs/002-extension-mvp/` | M2: расширение MVP (draft) |
 | `src/core/` | портированное ядро (M1) |

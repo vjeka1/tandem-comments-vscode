@@ -275,6 +275,9 @@ Project layout:
 | `third_party/obsidian-tandem-comments/` | Read-only upstream snapshot (v0.6.1) |
 | `media/` | Activity bar icon |
 
+Project history, architecture notes, release/deployment runbook and roadmap:
+[docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md) (in Russian).
+
 Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security & privacy

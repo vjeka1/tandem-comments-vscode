@@ -1,6 +1,7 @@
 src/**
 tests/**
 specs/**
+docs/**
 third_party/**
 node_modules/**
 .github/**
