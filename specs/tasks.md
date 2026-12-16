@@ -90,10 +90,10 @@
 | T5.0a | Публичные материалы: README (EN), CONTRIBUTING, CHANGELOG, LICENSE с атрибуцией, THIRD_PARTY_NOTICES, `.vscode/launch.json` | ревью | [x] |
 | T5.0b | Манифест: `repository`/`bugs`/`homepage`/`keywords`/`categories`; убраны reserved-настройки M4 | `vsce package` без ошибок | [x] |
 | T5.0c | GitHub Actions: `ci.yml`, `release.yml` (tag `v*` → tests/build/`vsce package`/attestation/draft release) | YAML + локальный `npm run package` | [x] |
-| T5.0d | Коммит + локальный тег `v0.2.0`; создать репо `vjeka1/tandem-comments-vscode` и запушить `main` + тег | `git ls-remote` / GitHub | [~] нужен пустой репо на GitHub |
-| T5.0e | Проверить draft release: `.vsix` в ассетах, установить из релиза | GitHub Releases | [ ] |
+| T5.0d | Создать репо `vjeka1/tandem-comments-vscode` и запушить `main` + тег `v0.2.0` | `gh run`: CI success; release success (34 с) | [x] |
+| T5.0e | Проверить draft release и опубликовать: `.vsix` 97 168 байт в ассетах, attestation; релиз `v0.2.0` live | https://github.com/vjeka1/tandem-comments-vscode/releases/tag/v0.2.0 | [x] |
 | T5.0f | Подготовка к Marketplace: publisher `vjeka1`, иконка 128×128, `vscode:prepublish`, шаг публикации в `release.yml` (при `VSCE_PAT`) | `vsce package`; publisher свободен (404) | [x] |
-| T5.0g | Marketplace publish: publisher `vjeka1`, PAT, `vsce login`/`publish`, `VSCE_PAT` в GitHub Secrets | установка из Extensions view (`vjeka1.tandem-comments-vscode`) | [ ] |
+| T5.0g | Marketplace publish: publisher `vjeka1`, PAT, `vsce login`/`publish`, `VSCE_PAT` в GitHub Secrets | установка из Extensions view (`vjeka1.tandem-comments-vscode`) | [~] ожидает PAT пользователя |
 | T5.1 | `vsce package` → `.vsix` (0.2.0, 91.26 КБ, 12 файлов), `.vscodeignore` | `npm run package` | [x] |
 | T5.2 | Установка в локальный VS Code, smoke-чек-лист на копии файлов вольта | `acceptance-checklist.md` | [~] ожидает пользователя |
 | T5.3 | Round-trip с Obsidian (v0.6.1), проверка CRLF/emoji/больших файлов | ручной прогон | [ ] |
@@ -109,6 +109,7 @@
 | 2026-12-15 | T2.16 | Ручная приёмка по `specs/002-extension-mvp/acceptance-checklist.md` | [~] ожидает пользователя |
 | 2026-12-15 | P2–P11 | Реализован preview с комментариями: `preview/{types,mapping,render,provider}`, `webview/preview.{ts,css}`, PreviewHost в контроллере, `focusId` в сайдбаре, манифест (`customEditors`, `openPreview`, меню), мок `vscode`; +38 тестов (всего 26 файлов / 309); prod-бандл extension 193 КБ + preview 3.95 КБ, `.vsix` 85.99 КБ, установлен 0.2.0 | `npm test` 26/309 passed; `npm run typecheck` 0; `npm run package`; бандлы без `fetch`/`child_process`/`eval` |
 | 2026-12-15 | T5.0a–T5.0c, T5.1, T5.4 | Публичные материалы (README EN, CONTRIBUTING, CHANGELOG, LICENSE с атрибуцией, THIRD_PARTY_NOTICES, launch.json), metadata манифеста (repository и др., убраны reserved-настройки), CI + release workflow (аналог upstream), `.vsix` 0.2.0 пересобран (91.26 КБ) и переустановлен, старый 0.1.0 удалён | `npm run typecheck` 0; `npm test` 26/309; `npm run package`; `code --install-extension` → 0.2.0; prod-бандлы без `fetch`/`child_process`/`eval` |
+| 2026-12-16 | T5.0d–T5.0e | `gh auth login` (vjeka1); создан публичный репо `vjeka1/tandem-comments-vscode`; запушены `main` и тег `v0.2.0`; GitHub Actions: CI success (20 с), Release success (34 с) — VSIX собран, аттестован; draft release проверен и опубликован: `v0.2.0`, ассет `.vsix` 97 168 байт | `gh run list`: success; `gh release view`: isDraft=false, tagName=v0.2.0, asset на месте |
 | 2026-12-15 | T5.0d | Коммит публикации и локальный тег `v0.2.0`; пуш ожидает создания пустого репозитория `vjeka1/tandem-comments-vscode` (или токена) | git log/tag; GitHub 404 |
 | 2026-12-15 | P12 | Спека `003-preview` §9 (статус/отклонения), мастер-спека (M3 done, M4/M5), трекер, README, коммит | ручная приёмка §8 ожидает пользователя |
 | 2026-12-15 | P1 | Пользователь запросил комментарии в preview; создана отдельная спека `specs/003-preview/spec.md`; мастер-спека и трекер перенумерованы (M3 preview, M4 паритет, M5 упаковка) | спека создана |

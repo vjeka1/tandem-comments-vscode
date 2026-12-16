@@ -317,13 +317,14 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
       проверено), `media/icon.png` 128×128 (`icon` в манифесте), скрипт
       `vscode:prepublish`, шаг публикации в `release.yml` при наличии секрета
       `VSCE_PAT`; ID расширения — `vjeka1.tandem-comments-vscode`.
-- [ ] Push в `github.com/vjeka1/tandem-comments-vscode` (`main` + тег `v0.2.0`):
-      требуется создать пустой публичный репозиторий на GitHub / залогиненный `gh`.
+- [x] Push в `github.com/vjeka1/tandem-comments-vscode` (`main` + тег `v0.2.0`):
+      репозиторий создан и заполнен 2026-12-16; CI — success; release workflow —
+      success (34 с); релиз `v0.2.0` опубликован с ассетом
+      `tandem-comments-vscode-0.2.0.vsix` (97 168 байт) и attestation.
 - [ ] Marketplace: создать publisher `vjeka1` и PAT (Marketplace Manage),
       `vsce login vjeka1`, `vsce publish --no-dependencies` (0.2.0), добавить
       `VSCE_PAT` в GitHub Secrets; проверить установку из Extensions view.
-- [ ] После пуша: проверить draft release (`.vsix` приложен), установить из
-      релиза, закрыть ручную приёмку M2/M3.
+- [ ] Установить `.vsix` из GitHub Release, закрыть ручную приёмку M2/M3.
 
 ## 8. Тестирование
 
