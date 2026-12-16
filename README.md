@@ -42,8 +42,17 @@ Obsidian and VS Code.
 
 ## Installation
 
-The extension is not on the Visual Studio Marketplace yet. Install the `.vsix`
-from [Releases](https://github.com/vjeka1/tandem-comments-vscode/releases/latest):
+**From the Visual Studio Marketplace (recommended):** open the Extensions view
+in VS Code, search for **Tandem Comments** (`vjeka1.tandem-comments-vscode`),
+click **Install** — or run:
+
+```bash
+code --install-extension vjeka1.tandem-comments-vscode
+```
+
+**From GitHub Releases** (works before/without the Marketplace listing):
+download `tandem-comments-vscode-<version>.vsix` from
+[Releases](https://github.com/vjeka1/tandem-comments-vscode/releases/latest).
 
 1. Download `tandem-comments-vscode-<version>.vsix`.
 2. Install it in one of two ways:
@@ -283,7 +292,6 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Known limitations
 
-- Not on the Visual Studio Marketplace yet (manual `.vsix` install).
 - Commenting in the built-in Markdown Preview (`Cmd+Shift+V`) is not supported —
   use **Open Preview with Comments**.
 - Selections spanning table cell boundaries or footnote syntax may fail to map

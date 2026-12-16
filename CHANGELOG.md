@@ -32,7 +32,6 @@ First public release.
 
 ### Known limitations
 
-- Not on the Visual Studio Marketplace; install the `.vsix` from Releases.
 - Built-in Markdown Preview (`Cmd+Shift+V`) cannot receive comment selections —
   use **Open Preview with Comments**.
 - Live re-anchoring while typing, mention autocomplete, thread Markdown

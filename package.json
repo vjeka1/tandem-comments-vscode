@@ -3,7 +3,7 @@
   "displayName": "Tandem Comments",
   "description": "Quote-anchored comments and edit suggestions for Markdown, compatible with obsidian-tandem-comments v0.6.1",
   "version": "0.2.0",
-  "publisher": "evgenii",
+  "publisher": "vjeka1",
   "license": "MIT",
   "engines": {
     "vscode": "^1.100.0"
@@ -20,7 +20,8 @@
     "typecheck": "tsc --noEmit",
     "build": "node esbuild.mjs",
     "build:prod": "node esbuild.mjs production",
-    "package": "npm run typecheck && node esbuild.mjs production && npx --yes @vscode/vsce package --no-dependencies"
+    "package": "npm run typecheck && node esbuild.mjs production && npx --yes @vscode/vsce package --no-dependencies",
+    "vscode:prepublish": "node esbuild.mjs production"
   },
   "dependencies": {
     "@codemirror/state": "^6.5.0",
@@ -317,5 +318,6 @@
   ],
   "categories": [
     "Other"
-  ]
+  ],
+  "icon": "media/icon.png"
 }

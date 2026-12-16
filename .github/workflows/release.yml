@@ -13,6 +13,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +42,10 @@ jobs:
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: "tandem-comments-vscode-*.vsix"
+
+      - name: Publish to Visual Studio Marketplace
+        if: ${{ env.VSCE_PAT != '' }}
+        run: npx --yes @vscode/vsce publish --no-dependencies --pat "$VSCE_PAT"
 
       - name: Create draft release
         env:

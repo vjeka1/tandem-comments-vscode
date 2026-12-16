@@ -313,9 +313,15 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 - [x] GitHub Actions: `ci.yml` (push/PR — typecheck, tests, prod build) и
       `release.yml` (tag `v*` — tests, build, `vsce package`, build provenance
       attestation, draft release с `.vsix`), по образцу upstream `release.yml`.
+- [x] Подготовка к Visual Studio Marketplace: publisher `vjeka1` (ID свободен,
+      проверено), `media/icon.png` 128×128 (`icon` в манифесте), скрипт
+      `vscode:prepublish`, шаг публикации в `release.yml` при наличии секрета
+      `VSCE_PAT`; ID расширения — `vjeka1.tandem-comments-vscode`.
 - [ ] Push в `github.com/vjeka1/tandem-comments-vscode` (`main` + тег `v0.2.0`):
-      требуется создать пустой публичный репозиторий на GitHub (SSH-ключ
-      `vjeka1` уже авторизован; локальный тег `v0.2.0` создан).
+      требуется создать пустой публичный репозиторий на GitHub / залогиненный `gh`.
+- [ ] Marketplace: создать publisher `vjeka1` и PAT (Marketplace Manage),
+      `vsce login vjeka1`, `vsce publish --no-dependencies` (0.2.0), добавить
+      `VSCE_PAT` в GitHub Secrets; проверить установку из Extensions view.
 - [ ] После пуша: проверить draft release (`.vsix` приложен), установить из
       релиза, закрыть ручную приёмку M2/M3.
 

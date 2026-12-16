@@ -92,6 +92,8 @@
 | T5.0c | GitHub Actions: `ci.yml`, `release.yml` (tag `v*` → tests/build/`vsce package`/attestation/draft release) | YAML + локальный `npm run package` | [x] |
 | T5.0d | Коммит + локальный тег `v0.2.0`; создать репо `vjeka1/tandem-comments-vscode` и запушить `main` + тег | `git ls-remote` / GitHub | [~] нужен пустой репо на GitHub |
 | T5.0e | Проверить draft release: `.vsix` в ассетах, установить из релиза | GitHub Releases | [ ] |
+| T5.0f | Подготовка к Marketplace: publisher `vjeka1`, иконка 128×128, `vscode:prepublish`, шаг публикации в `release.yml` (при `VSCE_PAT`) | `vsce package`; publisher свободен (404) | [x] |
+| T5.0g | Marketplace publish: publisher `vjeka1`, PAT, `vsce login`/`publish`, `VSCE_PAT` в GitHub Secrets | установка из Extensions view (`vjeka1.tandem-comments-vscode`) | [ ] |
 | T5.1 | `vsce package` → `.vsix` (0.2.0, 91.26 КБ, 12 файлов), `.vscodeignore` | `npm run package` | [x] |
 | T5.2 | Установка в локальный VS Code, smoke-чек-лист на копии файлов вольта | `acceptance-checklist.md` | [~] ожидает пользователя |
 | T5.3 | Round-trip с Obsidian (v0.6.1), проверка CRLF/emoji/больших файлов | ручной прогон | [ ] |
