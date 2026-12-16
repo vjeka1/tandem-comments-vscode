@@ -29,12 +29,12 @@ describe("buildSidebarState", () => {
       a1: {
         anchor: { exact: "beta", pos: 6 },
         status: "open",
-        thread: [{ author: "evgenii", ts: TS, text: "Open thread" }],
+        thread: [{ author: "alice", ts: TS, text: "Open thread" }],
       },
       b2: {
         anchor: { exact: "gamma", pos: 11 },
         status: "resolved",
-        thread: [{ author: "evgenii", ts: TS, text: "Resolved thread" }],
+        thread: [{ author: "alice", ts: TS, text: "Resolved thread" }],
       },
     });
 

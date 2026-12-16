@@ -248,7 +248,7 @@ Unit (vitest, без VS Code):
 - Сборка: `dist/extension.js` 193 КБ, `dist/preview.js` 3.95 КБ,
   `dist/preview.css` 5.89 КБ, `dist/webview.js` 8.51 КБ; `.vsix` — 85.99 КБ,
   12 файлов; prod-бандлы без `fetch`/`child_process`/`eval`.
-- Установлено: `evgenii.tandem-comments-vscode@0.2.0`.
+- Установлено: `vjeka1.tandem-comments-vscode@0.2.0`.
 - Команда: `Tandem Comments: Open Preview with Comments` (палитра, иконка
   `$(open-preview)` в editor/title, контекстное меню редактора).
 

@@ -6,7 +6,7 @@
 | Версия | 1.0 |
 | Дата | 2026-12-15 |
 | Upstream | `leonpawelzik/obsidian-tandem-comments` @ `230195673473a58bb9b256f0827a7d9c02e6076d` (v0.6.1, MIT) |
-| Проект | репозиторий `tandem-comments-vscode` |
+| Проект | репозиторий `tandem-comments-vscode` (локальная папка проекта) |
 | Язык спеки | русский; идентификаторы и код — английский |
 
 ---
@@ -123,7 +123,7 @@ VS Code. Существующие расширения Marketplace (`Fr4nZ82.com
 "a1f3": {
   "anchor": { "exact": "цитата", "prefix": "20 символов до", "suffix": "20 символов после", "pos": 123 },
   "status": "open" | "resolved",
-  "thread": [{ "author": "evgenii", "ts": "2026-12-15T10:00:00.000Z", "text": "..." }],
+  "thread": [{ "author": "alice", "ts": "2026-12-15T10:00:00.000Z", "text": "..." }],
   "suggestion": { "replacement": "...", "author": "...", "ts": "...", "result": "accepted" | "declined" }
 }
 ```
@@ -303,7 +303,7 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 
 - [x] `vsce package` → `.vsix` (`tandem-comments-vscode-0.2.0.vsix`, 91.26 КБ,
       12 файлов), `.vscodeignore`; установка в локальный VS Code 1.150.0
-      (`evgenii.tandem-comments-vscode@0.2.0`).
+      (`vjeka1.tandem-comments-vscode@0.2.0`).
 - [x] Публичные материалы: README (EN, по образцу upstream), CONTRIBUTING,
       CHANGELOG, LICENSE с атрибуцией upstream, THIRD_PARTY_NOTICES (Leon
       Pawelzik / @codemirror/state / markdown-it), `.vscode/launch.json` (F5).
@@ -349,7 +349,7 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | Большие файлы / 52 файла вольта | низкая | парсинг ленивый, кэш `createDocumentReader`, debounce, профилирование на реальном файле |
 | Поломка JSON-блока пользователем/агентом | средняя | не мутировать при `doc.error`, показывать ошибку, не «чинить» молча |
 | Расхождение upstream при обновлениях | низкая | зафиксирован commit; снапшот в `third_party/`; обновление только отдельной задачей |
-| Конфликт имён/команд в VS Code | низкая | префикс `tandemComments.*`, id расширения `evgenii.tandem-comments-vscode` |
+| Конфликт имён/команд в VS Code | низкая | префикс `tandemComments.*`, id расширения `vjeka1.tandem-comments-vscode` |
 | CSP/санитайз webview | средняя | `html: false`, экранирование, локальный бандл, ссылки только http/https/mailto |
 | Недоступность click-на-декорации | высокая (ограничение API) | переход к цитате из панели; hover-провайдер как опция M4 |
 

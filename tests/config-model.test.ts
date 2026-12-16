@@ -17,7 +17,7 @@ describe("parseExtensionSettings", () => {
       schemaHint: false,
       resolveBehavior: "keep",
       showResolvedByDefault: true,
-      authorName: "  evgenii  ",
+      authorName: "  alice  ",
       autoFoldBlock: false,
       exportNameTemplate: "{{filename}} review",
     });
@@ -27,7 +27,7 @@ describe("parseExtensionSettings", () => {
     expect(comments.resolveBehavior).toBe("keep");
     expect(comments.showResolvedByDefault).toBe(true);
     expect(comments.exportNameTemplate).toBe("{{filename}} review");
-    expect(authorNameOverride).toBe("evgenii");
+    expect(authorNameOverride).toBe("alice");
     expect(autoFoldBlock).toBe(false);
   });
 

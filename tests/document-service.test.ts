@@ -64,7 +64,7 @@ describe("DocumentService.mutate", () => {
     state.applyEdit = applyTo(doc);
     const service = new DocumentService(() => true);
     const result = await service.mutate(doc as unknown as TextDocument, (parsed) => {
-      addComment(parsed.comments, "a1f3", makeAnchor(parsed.prose, 6, 11), "evgenii", "2026-12-15T10:00:00.000Z", "Hi");
+      addComment(parsed.comments, "a1f3", makeAnchor(parsed.prose, 6, 11), "alice", "2026-12-15T10:00:00.000Z", "Hi");
     });
 
     expect(result).toEqual({ ok: true });
@@ -82,7 +82,7 @@ describe("DocumentService.mutate", () => {
     state.applyEdit = applyTo(doc);
     const service = new DocumentService(() => false);
     await service.mutate(doc as unknown as TextDocument, (parsed) => {
-      addComment(parsed.comments, "b2c4", makeAnchor(parsed.prose, 0, 5), "evgenii", "2026-12-15T10:00:00.000Z", "x");
+      addComment(parsed.comments, "b2c4", makeAnchor(parsed.prose, 0, 5), "alice", "2026-12-15T10:00:00.000Z", "x");
     });
     expect(recorded).toHaveLength(1);
     const parsed = parseDocument(doc.text);

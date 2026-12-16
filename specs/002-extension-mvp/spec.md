@@ -83,7 +83,7 @@
 ## 3. Манифест расширения (проект)
 
 - `name`: `tandem-comments-vscode`, `displayName`: `Tandem Comments`,
-  `publisher`: `evgenii`, `version`: `0.1.0`, `engines.vscode`: `^1.100.0` (собираем против `@types/vscode` 1.150.0; локально VS Code 1.150.0),
+  `publisher`: `vjeka1`, `version`: `0.2.0`, `engines.vscode`: `^1.100.0` (собираем против `@types/vscode` 1.150.0; локально VS Code 1.150.0),
   `main`: `./dist/extension.js`, `activationEvents`: `onLanguage:markdown`.
 - `contributes.viewsContainers.activitybar`: `tandemComments` (иконка
   `media/activity.svg`), title `Tandem Comments`.
@@ -245,7 +245,7 @@ Smoke (ручной, чек-лист в M2 PR/журнале):
   `dist/webview.css` 6.26 КБ; `.vsix` — **38.09 КБ**, 10 файлов.
   В prod-бандле нет `fetch`/`child_process`/`eval`/URL.
 - `.vsix` установлен в локальный VS Code 1.150.0 как
-  `evgenii.tandem-comments-vscode@0.1.0`.
+  `vjeka1.tandem-comments-vscode@0.2.0`.
 
 Отклонения от плана:
 

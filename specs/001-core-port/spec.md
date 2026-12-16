@@ -78,7 +78,7 @@
 
 ## 4. Каркас проекта (M0+M1)
 
-- `package.json`: `name: tandem-comments-vscode`, `publisher: evgenii`,
+- `package.json`: `name: tandem-comments-vscode`, `publisher: vjeka1`,
   `engines.vscode: ^1.85.0`, `main: ./dist/extension.js`;
   scripts: `test` (vitest run), `typecheck` (tsc --noEmit), `build` (заглушка
   до M2), `package` (vsce, M4).

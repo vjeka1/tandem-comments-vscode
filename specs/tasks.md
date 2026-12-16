@@ -65,7 +65,7 @@
 | P8 | `webview/preview.ts` + `preview.css` | сборка (3.95 КБ + 5.89 КБ) | [x] |
 | P9 | Манифест: `customEditors`, команда, меню | `.vsix` 85.99 КБ, 12 файлов | [x] |
 | P10 | Мок `vscode` (custom editors, env, ViewColumn) + `preview-controller.test.ts` | 15 интеграционных тестов | [x] |
-| P11 | Тесты, typecheck, prod-сборка, `.vsix`, установка | 26 файлов / 309 тестов; `evgenii.tandem-comments-vscode@0.2.0` | [x] |
+| P11 | Тесты, typecheck, prod-сборка, `.vsix`, установка | 26 файлов / 309 тестов; `vjeka1.tandem-comments-vscode@0.2.0` | [x] |
 | P12 | Спека/трекер/журнал, коммит; ручная приёмка по `003-preview` §8 | чек-лист §8 — ожидает пользователя | [~] |
 
 ## M4 — Паритет (спека создаётся перед стартом)
@@ -105,7 +105,7 @@
 |---|---|---|---|
 | 2026-12-15 | T0.1–T0.4 | Создана мастер-спека, спека M1, черновик M2, трекер, AGENTS/README/.gitignore | ревью |
 | 2026-12-15 | T0.5–T0.7 | Снапшот upstream v0.6.1 в `third_party/`, LICENSE, THIRD_PARTY_NOTICES; каркас `package.json`/`tsconfig`/`vitest.config`; `git init` | файлы на месте |
-| 2026-12-15 | T2.1–T2.15, T2.17 | Реализованы адаптеры VS Code и webview, манифест, `esbuild.mjs`; +40 тестов (всего 22 файла / 271); prod-бандл extension 84.06 КБ + webview 8.25 КБ; `.vsix` 38.09 КБ (10 файлов) собран и установлен как `evgenii.tandem-comments-vscode@0.1.0` | `npm test` 22/271 passed; `npm run typecheck` 0; `npm run build:prod`; `vsce package`; prod-бандл без `fetch`/`child_process`/`eval`/URL |
+| 2026-12-15 | T2.1–T2.15, T2.17 | Реализованы адаптеры VS Code и webview, манифест, `esbuild.mjs`; +40 тестов (всего 22 файла / 271); prod-бандл extension 84.06 КБ + webview 8.25 КБ; `.vsix` 38.09 КБ (10 файлов) собран и установлен как `vjeka1.tandem-comments-vscode@0.1.0` | `npm test` 22/271 passed; `npm run typecheck` 0; `npm run build:prod`; `vsce package`; prod-бандл без `fetch`/`child_process`/`eval`/URL |
 | 2026-12-15 | T2.16 | Ручная приёмка по `specs/002-extension-mvp/acceptance-checklist.md` | [~] ожидает пользователя |
 | 2026-12-15 | P2–P11 | Реализован preview с комментариями: `preview/{types,mapping,render,provider}`, `webview/preview.{ts,css}`, PreviewHost в контроллере, `focusId` в сайдбаре, манифест (`customEditors`, `openPreview`, меню), мок `vscode`; +38 тестов (всего 26 файлов / 309); prod-бандл extension 193 КБ + preview 3.95 КБ, `.vsix` 85.99 КБ, установлен 0.2.0 | `npm test` 26/309 passed; `npm run typecheck` 0; `npm run package`; бандлы без `fetch`/`child_process`/`eval` |
 | 2026-12-15 | T5.0a–T5.0c, T5.1, T5.4 | Публичные материалы (README EN, CONTRIBUTING, CHANGELOG, LICENSE с атрибуцией, THIRD_PARTY_NOTICES, launch.json), metadata манифеста (repository и др., убраны reserved-настройки), CI + release workflow (аналог upstream), `.vsix` 0.2.0 пересобран (91.26 КБ) и переустановлен, старый 0.1.0 удалён | `npm run typecheck` 0; `npm test` 26/309; `npm run package`; `code --install-extension` → 0.2.0; prod-бандлы без `fetch`/`child_process`/`eval` |

@@ -1,18 +1,17 @@
 # M2 — чек-лист ручной приёмки
 
-Расширение установлено: `evgenii.tandem-comments-vscode@0.1.0`
-(команда установки: `/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code --install-extension tandem-comments-vscode-0.1.0.vsix --force`).
+Расширение установлено: `vjeka1.tandem-comments-vscode@0.2.0`
+(команда установки: `/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code --install-extension tandem-comments-vscode-0.2.0.vsix --force`).
 
 **Важно:** проверяем на **копии** файла из вольта (например,
-`cp "<vault>/<note>.md" /tmp/tc-smoke/`),
-не на оригинале. После любых правок в VS Code файл можно открыть в Obsidian и
+`cp "<vault>/<note>.md" /tmp/tc-smoke/`), не на оригинале. После любых правок в VS Code файл можно открыть в Obsidian и
 проверить, что треды на месте.
 
 ## Подготовка
 
 - [ ] Перезагрузить окно VS Code (`Cmd+Shift+P` → `Developer: Reload Window`).
 - [ ] Открыть папку `/tmp/tc-smoke/` с копией файла, содержащего блок
-      `tandem-comments` (52 файла вольта подходят).
+      `tandem-comments` (подойдёт любой файл с блоком `tandem-comments`).
 - [ ] В Activity Bar появилась иконка Tandem Comments (пузырь комментария).
 - [ ] Открыть панель Comments: видны треды активного файла, в заголовке
       имя файла и счётчики `N open · M resolved`.
