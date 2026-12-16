@@ -43,11 +43,11 @@ Obsidian and VS Code.
 ## Installation
 
 **From the Visual Studio Marketplace (recommended):** open the Extensions view
-in VS Code, search for **Tandem Comments** (`vjeka1.tandem-comments-vscode`),
+in VS Code, search for **Tandem Comments** (`vjeka.tandem-comments-vscode`),
 click **Install** — or run:
 
 ```bash
-code --install-extension vjeka1.tandem-comments-vscode
+code --install-extension vjeka.tandem-comments-vscode
 ```
 
 **From GitHub Releases** (works before/without the Marketplace listing):

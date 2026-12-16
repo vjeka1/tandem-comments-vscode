@@ -1,6 +1,6 @@
 # M2 — чек-лист ручной приёмки
 
-Расширение установлено: `vjeka1.tandem-comments-vscode@0.2.0`
+Расширение установлено: `vjeka.tandem-comments-vscode@0.2.0`
 (команда установки: `/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code --install-extension tandem-comments-vscode-0.2.0.vsix --force`).
 
 **Важно:** проверяем на **копии** файла из вольта (например,

@@ -2,7 +2,7 @@
 
 ## 0.2.1 — 2026-12-16
 
-- First Visual Studio Marketplace release (`vjeka1.tandem-comments-vscode`).
+- First Visual Studio Marketplace release (`vjeka.tandem-comments-vscode`).
 - Publishing via Marketplace Trusted Publishing (GitHub Actions OIDC, `vsce publish --oidc`) — no long-lived PAT needed.
 - No functional changes since 0.2.0.
 

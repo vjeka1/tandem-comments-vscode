@@ -303,7 +303,7 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 
 - [x] `vsce package` → `.vsix` (`tandem-comments-vscode-0.2.0.vsix`, 91.26 КБ,
       12 файлов), `.vscodeignore`; установка в локальный VS Code 1.150.0
-      (`vjeka1.tandem-comments-vscode@0.2.0`).
+      (`vjeka.tandem-comments-vscode@0.2.0`).
 - [x] Публичные материалы: README (EN, по образцу upstream), CONTRIBUTING,
       CHANGELOG, LICENSE с атрибуцией upstream, THIRD_PARTY_NOTICES (Leon
       Pawelzik / @codemirror/state / markdown-it), `.vscode/launch.json` (F5).
@@ -313,17 +313,21 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 - [x] GitHub Actions: `ci.yml` (push/PR — typecheck, tests, prod build) и
       `release.yml` (tag `v*` — tests, build, `vsce package`, build provenance
       attestation, draft release с `.vsix`), по образцу upstream `release.yml`.
-- [x] Подготовка к Visual Studio Marketplace: publisher `vjeka1` (ID свободен,
-      проверено), `media/icon.png` 128×128 (`icon` в манифесте), скрипт
-      `vscode:prepublish`, шаг публикации в `release.yml` при наличии секрета
-      `VSCE_PAT`; ID расширения — `vjeka1.tandem-comments-vscode`.
+- [x] Подготовка к Visual Studio Marketplace: publisher `vjeka` (создан
+      пользователем), `media/icon.png` 128×128 (`icon` в манифесте), скрипт
+      `vscode:prepublish`; ID расширения — `vjeka.tandem-comments-vscode`.
+- [x] Переход на Trusted Publishing (OIDC): глобальные PAT в Azure DevOps
+      сворачиваются (официальная рекомендация VS Code docs, декабрь 2026);
+      policy `Release workflow` создана в publisher `vjeka` (GitHub Actions,
+      `vjeka1/tandem-comments-vscode`, `release.yml`); `release.yml` публикует
+      через `npx @vscode/vsce publish --oidc --packagePath …` без PAT.
 - [x] Push в `github.com/vjeka1/tandem-comments-vscode` (`main` + тег `v0.2.0`):
       репозиторий создан и заполнен 2026-12-16; CI — success; release workflow —
       success (34 с); релиз `v0.2.0` опубликован с ассетом
       `tandem-comments-vscode-0.2.0.vsix` (97 168 байт) и attestation.
-- [ ] Marketplace: создать publisher `vjeka1` и PAT (Marketplace Manage),
-      `vsce login vjeka1`, `vsce publish --no-dependencies` (0.2.0), добавить
-      `VSCE_PAT` в GitHub Secrets; проверить установку из Extensions view.
+- [ ] Marketplace: успешная публикация `v0.2.1` (тег → workflow → OIDC exchange
+      → `vjeka.tandem-comments-vscode`), активация policy, проверка установки
+      из Extensions view.
 - [ ] Установить `.vsix` из GitHub Release, закрыть ручную приёмку M2/M3.
 
 ## 8. Тестирование
@@ -349,7 +353,7 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
 | Большие файлы / 52 файла вольта | низкая | парсинг ленивый, кэш `createDocumentReader`, debounce, профилирование на реальном файле |
 | Поломка JSON-блока пользователем/агентом | средняя | не мутировать при `doc.error`, показывать ошибку, не «чинить» молча |
 | Расхождение upstream при обновлениях | низкая | зафиксирован commit; снапшот в `third_party/`; обновление только отдельной задачей |
-| Конфликт имён/команд в VS Code | низкая | префикс `tandemComments.*`, id расширения `vjeka1.tandem-comments-vscode` |
+| Конфликт имён/команд в VS Code | низкая | префикс `tandemComments.*`, id расширения `vjeka.tandem-comments-vscode` |
 | CSP/санитайз webview | средняя | `html: false`, экранирование, локальный бандл, ссылки только http/https/mailto |
 | Недоступность click-на-декорации | высокая (ограничение API) | переход к цитате из панели; hover-провайдер как опция M4 |
 
