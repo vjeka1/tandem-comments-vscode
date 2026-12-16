@@ -325,9 +325,12 @@ Webview ──intent──▶ DocumentService.mutate(uri, mutate) ──parse→
       репозиторий создан и заполнен 2026-12-16; CI — success; release workflow —
       success (34 с); релиз `v0.2.0` опубликован с ассетом
       `tandem-comments-vscode-0.2.0.vsix` (97 168 байт) и attestation.
-- [ ] Marketplace: успешная публикация `v0.2.1` (тег → workflow → OIDC exchange
-      → `vjeka.tandem-comments-vscode`), активация policy, проверка установки
-      из Extensions view.
+- [x] Marketplace: `v0.2.1` опубликован 2026-12-16 через Trusted Publishing
+      (OIDC): тег `v0.2.1` → workflow → `Published vjeka.tandem-comments-vscode
+      v0.2.1`; страница
+      https://marketplace.visualstudio.com/items?itemName=vjeka.tandem-comments-vscode
+      доступна, установка `code --install-extension vjeka.tandem-comments-vscode`
+      работает; policy активирована первым использованием.
 - [ ] Установить `.vsix` из GitHub Release, закрыть ручную приёмку M2/M3.
 
 ## 8. Тестирование
